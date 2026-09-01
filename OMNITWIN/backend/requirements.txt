@@ -1,0 +1,13 @@
+fastapi
+uvicorn
+python-multipart
+scipy
+numpy
+pandas
+matplotlib
+scikit-learn
+shap
+fpdf2
+sqlalchemy>=2.0.0
+pyodbc>=5.0.0
+python-dotenv>=1.0.0

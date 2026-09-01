@@ -1,0 +1,782 @@
+[
+  {
+    "analysis_id": "7285fea9f7244a82873ce396df623929",
+    "dataset_id": "d97f8bfbc8794b1ea246eb6fe328cda8",
+    "filename": "100.mat",
+    "timestamp": "2026-08-31 22:54:01",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1504,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0658 g) and Kurtosis (-0.07) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0658,
+          "kurtosis": -0.068,
+          "crestFactor": 3.194,
+          "highFreqRatio": 0.445,
+          "variance": 0.00418,
+          "spectralCentroidHz": 1044.9
+        },
+        "shapValues": {
+          "RMS": 23.34,
+          "Skewness": 17.71,
+          "Variance": 15.51,
+          "HighFreqEnergyRatio": 12.89,
+          "SpectralCentroid": 9.76,
+          "Kurtosis": 8.17,
+          "PeakToPeak": 6.24,
+          "ShapeFactor": 5.55,
+          "CrestFactor": 0.8,
+          "ImpulseFactor": 0.04
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 97.0,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1087,
+        "anomalyPercentage": 4.0,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0816 g) and Kurtosis (-0.05) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0816,
+          "kurtosis": -0.052,
+          "crestFactor": 3.252,
+          "highFreqRatio": 0.424,
+          "variance": 0.00566,
+          "spectralCentroidHz": 1060.0
+        },
+        "shapValues": {
+          "RMS": 20.96,
+          "PeakToPeak": 20.09,
+          "Variance": 19.34,
+          "HighFreqEnergyRatio": 18.07,
+          "Kurtosis": 5.96,
+          "ShapeFactor": 4.46,
+          "ImpulseFactor": 3.9,
+          "CrestFactor": 3.6,
+          "Skewness": 3.55,
+          "SpectralCentroid": 0.07
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_7285fea9f7244a82873ce396df623929.pdf"
+  },
+  {
+    "analysis_id": "60ad2a3533ec4979a56f8c328ea04e54",
+    "dataset_id": "17e396df00f6430589f9a8cf9854e30a",
+    "filename": "100.mat",
+    "timestamp": "2026-08-31 22:47:17",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1504,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0658 g) and Kurtosis (-0.07) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0658,
+          "kurtosis": -0.068,
+          "crestFactor": 3.194,
+          "highFreqRatio": 0.445,
+          "variance": 0.00418,
+          "spectralCentroidHz": 1044.9
+        },
+        "shapValues": {
+          "RMS": 23.34,
+          "Skewness": 17.71,
+          "Variance": 15.51,
+          "HighFreqEnergyRatio": 12.89,
+          "SpectralCentroid": 9.76,
+          "Kurtosis": 8.17,
+          "PeakToPeak": 6.24,
+          "ShapeFactor": 5.55,
+          "CrestFactor": 0.8,
+          "ImpulseFactor": 0.04
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 97.0,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1087,
+        "anomalyPercentage": 4.0,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0816 g) and Kurtosis (-0.05) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0816,
+          "kurtosis": -0.052,
+          "crestFactor": 3.252,
+          "highFreqRatio": 0.424,
+          "variance": 0.00566,
+          "spectralCentroidHz": 1060.0
+        },
+        "shapValues": {
+          "RMS": 20.96,
+          "PeakToPeak": 20.09,
+          "Variance": 19.34,
+          "HighFreqEnergyRatio": 18.07,
+          "Kurtosis": 5.96,
+          "ShapeFactor": 4.46,
+          "ImpulseFactor": 3.9,
+          "CrestFactor": 3.6,
+          "Skewness": 3.55,
+          "SpectralCentroid": 0.07
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_60ad2a3533ec4979a56f8c328ea04e54.pdf"
+  },
+  {
+    "analysis_id": "46ba8fcd4d734003a62f75b01118f099",
+    "dataset_id": "b156551f4b4d432ea2bb26e858c975f3",
+    "filename": "100.mat",
+    "timestamp": "2026-08-31 20:23:49",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1504,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0658 g) and Kurtosis (-0.07) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0658,
+          "kurtosis": -0.068,
+          "crestFactor": 3.194,
+          "highFreqRatio": 0.445,
+          "variance": 0.00418,
+          "spectralCentroidHz": 1044.9
+        },
+        "shapValues": {
+          "RMS": 23.34,
+          "Skewness": 17.71,
+          "Variance": 15.51,
+          "HighFreqEnergyRatio": 12.89,
+          "SpectralCentroid": 9.76,
+          "Kurtosis": 8.17,
+          "PeakToPeak": 6.24,
+          "ShapeFactor": 5.55,
+          "CrestFactor": 0.8,
+          "ImpulseFactor": 0.04
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 97.0,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1087,
+        "anomalyPercentage": 4.0,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0816 g) and Kurtosis (-0.05) confirm smooth healthy rotational operation.",
+        "features": {
+          "rms": 0.0816,
+          "kurtosis": -0.052,
+          "crestFactor": 3.252,
+          "highFreqRatio": 0.424,
+          "variance": 0.00566,
+          "spectralCentroidHz": 1060.0
+        },
+        "shapValues": {
+          "RMS": 20.96,
+          "PeakToPeak": 20.09,
+          "Variance": 19.34,
+          "HighFreqEnergyRatio": 18.07,
+          "Kurtosis": 5.96,
+          "ShapeFactor": 4.46,
+          "ImpulseFactor": 3.9,
+          "CrestFactor": 3.6,
+          "Skewness": 3.55,
+          "SpectralCentroid": 0.07
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_46ba8fcd4d734003a62f75b01118f099.pdf"
+  },
+  {
+    "analysis_id": "19406751a7cf439b8cd4202cc16d0d0a",
+    "dataset_id": "126b7cbec634446f877b35f8148c90a8",
+    "filename": "97.mat",
+    "timestamp": "2026-08-31 14:52:51",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_19406751a7cf439b8cd4202cc16d0d0a.pdf"
+  },
+  {
+    "analysis_id": "f2807ada6ea24057aae1bbda23f50a6f",
+    "dataset_id": "322259e72dea46f0b867b137c1412450",
+    "filename": "97.mat",
+    "timestamp": "2026-08-31 14:47:10",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_f2807ada6ea24057aae1bbda23f50a6f.pdf"
+  },
+  {
+    "analysis_id": "f7453be789c64f55be8bf19dbf9f52ad",
+    "dataset_id": "834ab5625d8342949c22d2e34c4af9bb",
+    "filename": "97.mat",
+    "timestamp": "2026-08-31 10:54:24",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_f7453be789c64f55be8bf19dbf9f52ad.pdf"
+  },
+  {
+    "analysis_id": "621bd51478e140909bc446e286b0e1db",
+    "dataset_id": "10f19db0df8c4d6ebf59fa9ef0975e5d",
+    "filename": "97.mat",
+    "timestamp": "2026-08-31 10:50:57",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_621bd51478e140909bc446e286b0e1db.pdf"
+  },
+  {
+    "analysis_id": "9a933fb2d3a0410d9cf37c79e1eb3623",
+    "dataset_id": "2a1808d0dae946b2a79417c999b32fb0",
+    "filename": "97.mat",
+    "timestamp": "2026-08-29 23:12:13",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_9a933fb2d3a0410d9cf37c79e1eb3623.pdf"
+  },
+  {
+    "analysis_id": "bdf0f59835cc4b68a124975efb54fb5e",
+    "dataset_id": "4174c42fc603400c9f5397625c7f259d",
+    "filename": "97.mat",
+    "timestamp": "2026-08-29 23:01:29",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_bdf0f59835cc4b68a124975efb54fb5e.pdf"
+  },
+  {
+    "analysis_id": "05cacc721e8f4b9b9e72bcb91b94a99b",
+    "dataset_id": "a7fb1c475ed0470da854b42dddb617c2",
+    "filename": "97.mat",
+    "timestamp": "2026-08-29 16:04:05",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_05cacc721e8f4b9b9e72bcb91b94a99b.pdf"
+  },
+  {
+    "analysis_id": "5dac1b7ea88e4d448ecabed2b6411279",
+    "dataset_id": "d93e223e7db64e7aa6f453d8fe5cfbd9",
+    "filename": "97.mat",
+    "timestamp": "2026-08-29 15:45:39",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_5dac1b7ea88e4d448ecabed2b6411279.pdf"
+  },
+  {
+    "analysis_id": "test_analysis_1",
+    "dataset_id": "test_dataset",
+    "filename": "CWRU Bearing Dataset",
+    "timestamp": "2026-08-29 14:24:42",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0688,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.074 g) and Kurtosis (-0.25) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0737,
+          "kurtosis": -0.253,
+          "crestFactor": 3.022,
+          "highFreqRatio": 0.499,
+          "variance": 0.00528,
+          "spectralCentroidHz": 1048.2
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.15,
+          "Kurtosis": 19.43,
+          "CrestFactor": 19.32,
+          "PeakToPeak": 15.05,
+          "ShapeFactor": 14.97,
+          "Skewness": 5.56,
+          "RMS": 1.78,
+          "SpectralCentroid": 1.47,
+          "HighFreqEnergyRatio": 1.45,
+          "Variance": 0.81
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 94.4,
+        "faultType": "No fault detected (Baseline Normal)",
+        "anomalyScore": 0.0666,
+        "anomalyPercentage": 10.1,
+        "threatExplanation": "Vibration levels are stable within baseline thresholds. Mean RMS (0.085 g) and Kurtosis (-0.27) confirm smooth rotational motion with negligible raceway shock impulses.",
+        "features": {
+          "rms": 0.0846,
+          "kurtosis": -0.272,
+          "crestFactor": 3.243,
+          "highFreqRatio": 0.493,
+          "variance": 0.00618,
+          "spectralCentroidHz": 1064.3
+        },
+        "shapValues": {
+          "ImpulseFactor": 20.72,
+          "CrestFactor": 20.69,
+          "Kurtosis": 20.01,
+          "PeakToPeak": 16.98,
+          "Skewness": 6.48,
+          "ShapeFactor": 6.27,
+          "Variance": 2.95,
+          "SpectralCentroid": 2.49,
+          "HighFreqEnergyRatio": 2.31,
+          "RMS": 1.1
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_test_analysis_1.pdf"
+  }
+]

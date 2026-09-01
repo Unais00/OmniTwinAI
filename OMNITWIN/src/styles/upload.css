@@ -1,0 +1,630 @@
+/* =========================================================
+   OMNITWIN AI — Upload page
+   All base layout (.dashboard, .dashboard-panel, .panel-header, etc.)
+   comes from dashboard.css.  Only upload-specific pieces live here.
+   ========================================================= */
+
+
+/* ── Drop zone ── */
+
+.upload-dropzone {
+  min-height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+
+  border: 1px dashed rgba(59, 130, 246, 0.22);
+  border-radius: 10px;
+
+  background: rgba(37, 99, 235, 0.025);
+
+  padding: 32px 20px;
+
+  cursor: pointer;
+
+  transition:
+    border-color 0.2s ease,
+    background   0.2s ease;
+}
+
+.upload-dropzone:hover,
+.upload-dropzone:focus-within {
+  border-color: rgba(59, 130, 246, 0.55);
+  background: rgba(37, 99, 235, 0.06);
+}
+
+.upload-dropzone--selected {
+  border-color: rgba(59, 130, 246, 0.45);
+  border-style: solid;
+  background: rgba(37, 99, 235, 0.05);
+}
+
+.upload-dropzone--dragging {
+  border-color: rgba(59, 130, 246, 0.75) !important;
+  border-style: solid !important;
+  background: rgba(37, 99, 235, 0.09) !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12), inset 0 0 28px rgba(37, 99, 235, 0.06);
+  animation: dragPulse 1.1s ease-in-out infinite;
+}
+
+@keyframes dragPulse {
+  0%, 100% { border-color: rgba(59, 130, 246, 0.75); }
+  50%       { border-color: rgba(99, 179, 255, 1); box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.16); }
+}
+
+.upload-dropzone-title {
+  margin-top: 13px;
+
+  color: #cbd5e1;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.upload-dropzone-sub {
+  margin-top: 5px;
+
+  color: #475569;
+
+  font-size: 10px;
+}
+
+.upload-browse-btn {
+  display: inline-flex;
+  align-items: center;
+
+  margin-top: 15px;
+
+  padding: 8px 17px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: #2563eb;
+  color: white;
+
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: background 0.18s ease;
+}
+
+.upload-browse-btn:hover {
+  background: #3b82f6;
+}
+
+
+/* ── Process button ── */
+
+.upload-process-btn {
+  width: 100%;
+  height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  margin-top: 16px;
+
+  border: none;
+  border-radius: 9px;
+
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.18);
+
+  transition:
+    transform    0.2s ease,
+    box-shadow   0.2s ease,
+    background   0.2s ease;
+}
+
+.upload-process-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 13px 30px rgba(37, 99, 235, 0.28);
+}
+
+.upload-process-btn:disabled {
+  background: rgba(148, 163, 184, 0.12);
+  box-shadow: none;
+  color: #475569;
+  cursor: not-allowed;
+}
+
+/* Spinner */
+.upload-spinner {
+  width: 14px;
+  height: 14px;
+
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+
+  animation: upload-spin 0.75s linear infinite;
+}
+
+@keyframes upload-spin {
+  to { transform: rotate(360deg); }
+}
+
+
+/* ── Badges ── */
+
+.upload-badge {
+  display: inline-flex;
+  align-items: center;
+
+  padding: 4px 10px;
+
+  border-radius: 20px;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.upload-badge--file {
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  background: rgba(15, 23, 42, 0.55);
+  color: #94a3b8;
+}
+
+.upload-badge--success {
+  border: 1px solid rgba(34, 197, 94, 0.18);
+  background: rgba(34, 197, 94, 0.07);
+  color: #4ade80;
+}
+
+.upload-badge--warning {
+  border: 1px solid rgba(245, 158, 11, 0.18);
+  background: rgba(245, 158, 11, 0.07);
+  color: #fbbf24;
+}
+
+.upload-badge--error {
+  border: 1px solid rgba(239, 68, 68, 0.18);
+  background: rgba(239, 68, 68, 0.07);
+  color: #f87171;
+}
+
+
+/* ── Status bar (result message row) ── */
+
+.upload-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  padding: 12px 14px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.upload-status-bar--success {
+  border: 1px solid rgba(34, 197, 94, 0.14);
+  background: rgba(34, 197, 94, 0.05);
+  color: #4ade80;
+}
+
+.upload-status-bar--warning {
+  border: 1px solid rgba(245, 158, 11, 0.14);
+  background: rgba(245, 158, 11, 0.05);
+  color: #fbbf24;
+}
+
+.upload-status-bar--error {
+  border: 1px solid rgba(239, 68, 68, 0.14);
+  background: rgba(239, 68, 68, 0.05);
+  color: #f87171;
+}
+
+.upload-status-icon {
+  flex-shrink: 0;
+  font-size: 13px;
+}
+
+
+/* ── Issues list ── */
+
+.upload-issues {
+  margin-top: 14px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.upload-issue-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  padding: 9px 12px;
+
+  border: 1px solid rgba(245, 158, 11, 0.10);
+  border-radius: 7px;
+
+  background: rgba(245, 158, 11, 0.04);
+
+  color: #fbbf24;
+
+  font-size: 11px;
+}
+
+.upload-issue-icon {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: #f59e0b;
+}
+
+
+/* ── Signal result cards ── */
+
+.upload-signals {
+  margin-top: 20px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.upload-signal-card {
+  border: 1px solid rgba(148, 163, 184, 0.09);
+  border-radius: 10px;
+
+  background: rgba(7, 11, 20, 0.45);
+
+  overflow: hidden;
+}
+
+.upload-signal-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px 18px;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.upload-signal-header > div:last-of-type {
+  margin-left: auto;
+}
+
+.upload-csv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+
+  padding: 6px 12px;
+
+  border: 1px solid rgba(59, 130, 246, 0.2);
+  border-radius: 6px;
+
+  background: rgba(37, 99, 235, 0.07);
+  color: #60a5fa;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  text-decoration: none;
+
+  transition: background 0.18s ease;
+
+  white-space: nowrap;
+}
+
+.upload-csv-link:hover {
+  background: rgba(37, 99, 235, 0.14);
+}
+
+
+/* ── FFT summary metrics ── */
+
+.upload-fft-summary {
+  display: flex;
+  gap: 0;
+
+  border-bottom: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.upload-fft-metric {
+  flex: 1;
+
+  padding: 14px 18px;
+}
+
+.upload-fft-metric + .upload-fft-metric {
+  border-left: 1px solid rgba(148, 163, 184, 0.07);
+}
+
+.upload-fft-label {
+  display: block;
+
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.upload-fft-value {
+  display: block;
+
+  margin-top: 5px;
+
+  color: #e2e8f0;
+
+  font-size: 14px;
+  font-weight: 700;
+
+  letter-spacing: -0.3px;
+}
+
+
+/* ── Waveform / FFT plot images ── */
+
+.upload-plots {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  padding: 18px;
+}
+
+.upload-plot-block {}
+
+.upload-plot-label {
+  color: #64748b;
+
+  font-size: 10px;
+  font-weight: 600;
+
+  margin-bottom: 8px;
+
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+.upload-plot-img {
+  width: 100%;
+
+  border: 1px solid rgba(148, 163, 184, 0.08);
+  border-radius: 8px;
+
+  display: block;
+}
+
+
+/* ── Upload Progress Stepper ── */
+
+.upload-stepper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  margin: 18px 0 6px;
+  padding: 14px 18px;
+  border: 1px solid rgba(59, 130, 246, 0.14);
+  border-radius: 10px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.upload-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  position: relative;
+}
+
+.upload-step + .upload-step::before {
+  content: '';
+  position: absolute;
+  left: -50%;
+  top: 11px;
+  width: 100%;
+  height: 1px;
+  background: rgba(148, 163, 184, 0.12);
+  z-index: 0;
+}
+
+.upload-step + .upload-step.upload-step--done::before,
+.upload-step + .upload-step.upload-step--active::before {
+  background: rgba(59, 130, 246, 0.40);
+}
+
+.upload-step-dot {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(148, 163, 184, 0.18);
+  background: rgba(15, 23, 42, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 9px;
+  color: #475569;
+  position: relative;
+  z-index: 1;
+  transition: border-color 0.3s, background 0.3s;
+}
+
+.upload-step--done .upload-step-dot {
+  border-color: #22c55e;
+  background: rgba(34, 197, 94, 0.12);
+  color: #22c55e;
+}
+
+.upload-step--active .upload-step-dot {
+  border-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.14);
+  color: #3b82f6;
+  animation: stepActivePulse 1.2s ease-in-out infinite;
+}
+
+@keyframes stepActivePulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  50%       { box-shadow: 0 0 0 5px rgba(59, 130, 246, 0.2); }
+}
+
+.upload-step-label {
+  font-size: 9px;
+  font-weight: 600;
+  color: #475569;
+  text-align: center;
+  letter-spacing: 0.3px;
+  transition: color 0.3s;
+  white-space: nowrap;
+}
+
+.upload-step--done .upload-step-label {
+  color: #4ade80;
+}
+
+.upload-step--active .upload-step-label {
+  color: #60a5fa;
+}
+
+
+/* ── AI Anomaly & XAI Action Banner ── */
+.xai-action-card {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 12px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: radial-gradient(ellipse at top left, rgba(30, 58, 138, 0.3) 0%, rgba(15, 23, 42, 0.85) 70%);
+  box-shadow: 0 8px 32px rgba(2, 6, 23, 0.4), inset 0 1px 0 rgba(148, 163, 184, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  backdrop-filter: blur(12px);
+  position: relative;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .xai-action-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.xai-action-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #3b82f6, #06b6d4, #3b82f6);
+}
+
+.xai-action-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #38bdf8;
+  letter-spacing: 0.2px;
+}
+
+.xai-action-pulse {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #38bdf8;
+  box-shadow: 0 0 8px #38bdf8;
+  animation: xaiPulse 1.5s infinite ease-in-out;
+}
+
+@keyframes xaiPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.4; transform: scale(0.85); }
+}
+
+.xai-action-desc {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 5px;
+  line-height: 1.5;
+  max-width: 580px;
+}
+
+.xai-action-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.xai-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 9px;
+  font-weight: 600;
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+.xai-action-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 8px;
+  border: none;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb 0%, #06b6d4 100%);
+  box-shadow: 0 4px 18px rgba(37, 99, 235, 0.35);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+
+.xai-action-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(6, 182, 212, 0.45);
+  background: linear-gradient(135deg, #1d4ed8 0%, #0891b2 100%);
+}
+
+.xai-action-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
