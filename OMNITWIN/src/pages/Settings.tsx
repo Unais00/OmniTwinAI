@@ -57,7 +57,7 @@ const Settings = () => {
   });
 
   // Visualization state
-  const [rotationSpeed, setRotationSpeed] = useState<number>(() => {
+  const [rotationSpeed] = useState<number>(() => {
     return parseFloat(localStorage.getItem("setting_rotation_speed") || "1.0");
   });
   const [enableParticles, setEnableParticles] = useState<boolean>(() => {
@@ -586,22 +586,21 @@ const Settings = () => {
                   </div>
                 </div>
 
-                {/* Rotation Speed */}
+                {/* Rotation Speed (RPM Governed) */}
                 <div className="settings-sub-card">
-                  <label style={{ fontSize: "13px", fontWeight: 600, display: "block", marginBottom: "8px" }}>
-                    3D Model Rotation Speed: <strong style={{ color: "#7c3aed" }}>{rotationSpeed.toFixed(1)}x</strong>
-                  </label>
-                  <input
-                    type="range"
-                    min="0.2"
-                    max="4.0"
-                    step="0.1"
-                    value={rotationSpeed}
-                    onChange={(e) => setRotationSpeed(parseFloat(e.target.value))}
-                    style={{ width: "100%", accentColor: "#7c3aed" }}
-                  />
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px" }}>
+                    <label style={{ fontSize: "13px", fontWeight: 600 }}>
+                      3D Bearing Rotation (Physical RPM Synchronized)
+                    </label>
+                    <span style={{ fontSize: "10px", padding: "2px 6px", borderRadius: "4px", background: "rgba(34, 197, 94, 0.15)", color: "#22c55e", fontWeight: 700 }}>
+                      LOCKED TO RPM
+                    </span>
+                  </div>
+                  <div style={{ padding: "8px 12px", borderRadius: "6px", background: "rgba(124, 58, 237, 0.08)", border: "1px solid rgba(124, 58, 237, 0.2)", fontSize: "12px" }}>
+                    Visual angular velocity is calculated directly from the live shaft RPM (e.g. 1797 RPM = 1.0x baseline velocity) to guarantee physical fidelity and prevent arbitrary rotator manipulation.
+                  </div>
                   <div style={{ fontSize: "11px", opacity: 0.7, marginTop: "6px" }}>
-                    Controls bearing mechanical rotational speed in 3D viewport.
+                    Synchronized automatically to real-time CWRU telemetry &amp; fault injection testbed.
                   </div>
                 </div>
 

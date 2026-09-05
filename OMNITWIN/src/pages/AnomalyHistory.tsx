@@ -13,11 +13,13 @@ import {
   FaCalendarAlt,
   FaDatabase,
   FaHistory,
+  FaExchangeAlt,
 } from "react-icons/fa";
 import Plot from "react-plotly.js";
 
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
+import { ComparativeAnalysisModal } from "../components/charts/ComparativeAnalysisModal";
 import { useAnalysis, type AnalysisRecord } from "../context/AnalysisContext";
 import { useTheme } from "../context/ThemeContext";
 import "../styles/dashboard.css";
@@ -31,6 +33,7 @@ const AnomalyHistory = () => {
   const [searchTerm, setSearchTerm] = useState("");
   const [statusFilter, setStatusFilter] = useState<"ALL" | "FAULT" | "WARNING" | "HEALTHY">("ALL");
   const [selectedChartMetric, setSelectedChartMetric] = useState<"rms" | "kurtosis" | "crestFactor">("rms");
+  const [showCompareModal, setShowCompareModal] = useState<boolean>(false);
 
   useEffect(() => {
     fetchHistory();
@@ -220,6 +223,25 @@ const AnomalyHistory = () => {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <button
+                type="button"
+                onClick={() => setShowCompareModal(true)}
+                className="upload-button"
+                style={{
+                  background: "linear-gradient(135deg, #2563eb, #38bdf8)",
+                  color: "#ffffff",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  cursor: "pointer",
+                  border: "none",
+                  boxShadow: "0 2px 10px rgba(37, 99, 235, 0.4)",
+                }}
+              >
+                <FaExchangeAlt />
+                <span>Comparative Benchmark</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => fetchHistory()}
@@ -676,6 +698,18 @@ const AnomalyHistory = () => {
 
         </main>
       </div>
+
+      {/* Comparative Benchmark Modal */}
+      <ComparativeAnalysisModal
+        isOpen={showCompareModal}
+        onClose={() => setShowCompareModal(false)}
+        availableRecords={history}
+        onSelectRecord={(rec) => {
+          setLatestAnalysis(rec);
+          setShowCompareModal(false);
+          navigate("/analysis");
+        }}
+      />
     </div>
   );
 };

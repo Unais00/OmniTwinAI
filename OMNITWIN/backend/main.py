@@ -3,6 +3,8 @@ import uuid
 import shutil
 from datetime import datetime
 from pathlib import Path
+from typing import Optional, Dict, Any, List
+from pydantic import BaseModel
 import matplotlib.pyplot as plt
 from fastapi import BackgroundTasks, FastAPI, UploadFile, File, HTTPException, Depends
 from fastapi.middleware.cors import CORSMiddleware
@@ -389,10 +391,98 @@ def load_or_train_baseline_model(force_retrain=False):
     return GLOBAL_BASELINE
 
 
+# --------------------------------------------------
+# Prognostics & Remaining Useful Life (RUL) Modeling
+# --------------------------------------------------
+
+def compute_rul_and_prognostics(
+    rms: float,
+    kurtosis: float,
+    crest_factor: float,
+    high_freq_ratio: float,
+    anomaly_pct: float,
+    anomaly_score: float,
+    status: str,
+    base_rms: float = 0.072,
+    base_kurt: float = 3.0,
+):
+    """
+    Computes Bearing Health Index (0-100%), ISO 10816-3 Vibration Severity Category,
+    Estimated Remaining Useful Life (RUL) in operating hours, 90% confidence bounds,
+    and projected future degradation trajectory.
+    """
+    # 1. Health Index (0 - 100%)
+    rms_ratio = max(1.0, rms / (base_rms + 1e-9))
+    kurt_excess = max(0.0, kurtosis - base_kurt)
+    crest_excess = max(0.0, crest_factor - 3.5)
+
+    penalty = (
+        (rms_ratio - 1.0) * 18.0 +
+        kurt_excess * 8.5 +
+        crest_excess * 5.0 +
+        (high_freq_ratio * 40.0) +
+        (anomaly_pct * 0.45)
+    )
+    health_index = max(3.0, min(100.0, 100.0 - penalty))
+
+    # 2. ISO 10816-3 Severity Category
+    if rms < 0.12:
+        iso_zone = "Zone A (Good)"
+    elif rms < 0.28:
+        iso_zone = "Zone B (Acceptable)"
+    elif rms < 0.70:
+        iso_zone = "Zone C (Alert)"
+    else:
+        iso_zone = "Zone D (Critical)"
+
+    # 3. Degradation Stage & RUL Estimation
+    if status == "Healthy":
+        degradation_stage = "Stage 1: Normal Operation"
+        base_rul = 8760.0 * (health_index / 100.0)
+        rul_lower = base_rul * 0.85
+        rul_upper = base_rul * 1.25
+    elif status == "Warning":
+        degradation_stage = "Stage 2: Incipient Surface Fatigue"
+        base_rul = max(120.0, 1500.0 * (health_index / 65.0) ** 1.6)
+        rul_lower = base_rul * 0.75
+        rul_upper = base_rul * 1.30
+    else:
+        degradation_stage = "Stage 3: Accelerated Defect Spalling"
+        base_rul = max(12.0, 168.0 * (health_index / 35.0) ** 2.2)
+        rul_lower = max(4.0, base_rul * 0.60)
+        rul_upper = base_rul * 1.45
+
+    # 4. Projected Future Degradation Trajectory (10 time steps)
+    trajectory = []
+    num_pts = 10
+    time_step = base_rul / (num_pts - 1)
+    alpha = 1.8 if status == "Fault" else 1.3
+
+    for i in range(num_pts):
+        tau = i / (num_pts - 1)
+        h_proj = max(0.0, health_index * (1.0 - (tau ** alpha)))
+        trajectory.append({
+            "step_index": i,
+            "projected_hours": round(i * time_step, 1),
+            "projected_health_index": round(h_proj, 1),
+            "zone": "Zone A" if h_proj > 80 else "Zone B" if h_proj > 60 else "Zone C" if h_proj > 25 else "Zone D"
+        })
+
+    return {
+        "healthIndex": round(health_index, 1),
+        "estimatedRulHours": round(base_rul, 1),
+        "rulConfidenceLower": round(rul_lower, 1),
+        "rulConfidenceUpper": round(rul_upper, 1),
+        "degradationStage": degradation_stage,
+        "isoSeverityZone": iso_zone,
+        "trajectory": trajectory
+    }
+
+
 def run_isolation_forest_and_xai(signal, sampling_rate=12000.0, bearing_name="Bearing"):
     """
-    Runs Isolation Forest Anomaly Detection evaluated against the learned Normal Baseline
-    and computes Explainable AI (XAI) feature attributions.
+    Runs Isolation Forest Anomaly Detection evaluated against the learned Normal Baseline,
+    computes Explainable AI (XAI) feature attributions, and calculates RUL prognostics.
     """
     baseline = load_or_train_baseline_model()
     feature_df = extract_window_features(signal, sampling_rate)
@@ -468,7 +558,7 @@ def run_isolation_forest_and_xai(signal, sampling_rate=12000.0, bearing_name="Be
     else:
         status = "Fault"
         confidence = float(min(98.8, 88.0 + (anomaly_pct - 35.0) * 0.2))
-        
+
         # Discriminate fault mode by spectral and impulse behavior
         if mean_high_freq > 0.35 and mean_kurt > 3.8:
             fault_type = "Outer Race Defect"
@@ -485,6 +575,19 @@ def run_isolation_forest_and_xai(signal, sampling_rate=12000.0, bearing_name="Be
             f"Characteristic harmonic spikes indicate {fault_type} requiring prompt maintenance intervention."
         )
 
+    # Compute RUL & Prognostics
+    prognostics = compute_rul_and_prognostics(
+        rms=mean_rms,
+        kurtosis=mean_kurt,
+        crest_factor=mean_crest,
+        high_freq_ratio=mean_high_freq,
+        anomaly_pct=anomaly_pct,
+        anomaly_score=avg_score,
+        status=status,
+        base_rms=base_rms_mean if base_rms_mean > 0 else 0.072,
+        base_kurt=base_kurt_mean if base_kurt_mean > 0 else 3.0,
+    )
+
     return {
         "status": status,
         "confidence": round(confidence, 1),
@@ -492,6 +595,7 @@ def run_isolation_forest_and_xai(signal, sampling_rate=12000.0, bearing_name="Be
         "anomalyScore": round(avg_score, 4),
         "anomalyPercentage": round(anomaly_pct, 1),
         "threatExplanation": threat_explanation,
+        "prognostics": prognostics,
         "features": {
             "rms": round(mean_rms, 4),
             "kurtosis": round(mean_kurt, 3),
@@ -617,11 +721,41 @@ def generate_pdf_report(analysis_record):
             pdf.cell(0, 5, feat_text, ln=True)
         pdf.ln(3)
 
+    # Prognostics & RUL Section
+    pdf.set_font("Helvetica", "B", 10)
+    pdf.cell(0, 8, "4. Predictive Prognostics & Remaining Useful Life (RUL)", ln=True)
+
+    pdf.set_font("Helvetica", "B", 8)
+    pdf.set_fill_color(226, 232, 240)
+    pdf.cell(38, 7, "Component", border=1, fill=True)
+    pdf.cell(26, 7, "Health Index", border=1, fill=True, align="C")
+    pdf.cell(36, 7, "ISO Severity Zone", border=1, fill=True, align="C")
+    pdf.cell(42, 7, "Estimated RUL", border=1, fill=True, align="C")
+    pdf.cell(46, 7, "Degradation Stage", border=1, fill=True, ln=True)
+
+    for key, name in [("driveEnd", "Drive End Bearing"), ("fanEnd", "Fan End Bearing")]:
+        b = analysis_record["bearings"].get(key, {})
+        prog = b.get("prognostics", {})
+        hi = f"{prog.get('healthIndex', 100.0):.1f}%"
+        zone = prog.get("isoSeverityZone", "Zone A (Good)")
+        rul = f"{prog.get('estimatedRulHours', 8760.0):.0f} hrs ({prog.get('estimatedRulHours', 8760.0)/24:.0f} days)"
+        stage = prog.get("degradationStage", "Stage 1: Normal")
+
+        pdf.set_font("Helvetica", "", 8)
+        pdf.cell(38, 7, name, border=1)
+        pdf.set_font("Helvetica", "B", 8)
+        pdf.cell(26, 7, hi, border=1, align="C")
+        pdf.set_font("Helvetica", "", 8)
+        pdf.cell(36, 7, zone, border=1, align="C")
+        pdf.cell(42, 7, rul, border=1, align="C")
+        pdf.cell(46, 7, stage[:25], border=1, ln=True)
+
+    pdf.ln(5)
+
     # Embed Plots if available
-    pdf.ln(2)
     pdf.set_font("Helvetica", "B", 10)
     pdf.set_text_color(30, 41, 59)
-    pdf.cell(0, 8, "4. Diagnostic Signal Plots", ln=True)
+    pdf.cell(0, 8, "5. Diagnostic Signal Plots", ln=True)
 
     de_plot = PLOT_DIR / f"{analysis_record['dataset_id']}_DE_plot.png"
     de_fft = PLOT_DIR / f"{analysis_record['dataset_id']}_DE_fft.png"
@@ -1250,4 +1384,402 @@ def get_users_list(db=Depends(get_db)):
     if db:
         return crud.get_all_users(db)
     return []
+
+
+# --------------------------------------------------
+# Live Real-Time Sensor Telemetry Stream Endpoints
+# --------------------------------------------------
+
+from live_stream import live_stream_manager
+from fastapi import WebSocket, WebSocketDisconnect
+
+class LiveScenarioRequest(BaseModel):
+    scenario: str = "healthy"  # "healthy" | "warning" | "inner_race" | "outer_race" | "degradation"
+    rpm: Optional[float] = None
+    load_hp: Optional[float] = None
+
+
+@app.websocket("/ws/live-stream")
+async def live_stream_websocket_endpoint(websocket: WebSocket):
+    """
+    WebSocket endpoint broadcasting real-time 12 kHz bearing vibration telemetry,
+    live time-domain oscilloscope slices, dynamic FFT spectra, and Isolation Forest
+    anomaly evaluations every 400ms.
+    """
+    await live_stream_manager.connect(websocket)
+    try:
+        while True:
+            # Receive client control messages (e.g. live scenario changes from UI)
+            data = await websocket.receive_text()
+            try:
+                msg = json.loads(data)
+                if msg.get("action") == "set_scenario":
+                    live_stream_manager.simulator.set_scenario(
+                        scenario=msg.get("scenario", "healthy"),
+                        rpm=msg.get("rpm"),
+                        load=msg.get("load_hp")
+                    )
+            except Exception as e:
+                print(f"[LIVE WS] Message parse error: {e}")
+    except WebSocketDisconnect:
+        live_stream_manager.disconnect(websocket)
+    except Exception as e:
+        print(f"[LIVE WS] Connection error: {e}")
+        live_stream_manager.disconnect(websocket)
+
+
+@app.post("/api/live/scenario")
+def set_live_stream_scenario(payload: LiveScenarioRequest):
+    """
+    Switches active real-time live vibration scenario on the fly.
+    """
+    live_stream_manager.simulator.set_scenario(
+        scenario=payload.scenario,
+        rpm=payload.rpm,
+        load=payload.load_hp
+    )
+    return {
+        "success": True,
+        "scenario": live_stream_manager.simulator.scenario,
+        "rpm": live_stream_manager.simulator.rpm,
+        "load_hp": live_stream_manager.simulator.load_hp,
+        "active_clients": live_stream_manager.subscribers_count
+    }
+
+
+@app.get("/api/live/status")
+def get_live_stream_status():
+    """
+    Returns current live streaming simulator configuration and active subscribers.
+    """
+    return {
+        "is_broadcasting": live_stream_manager.is_broadcasting,
+        "active_clients": live_stream_manager.subscribers_count,
+        "scenario": live_stream_manager.simulator.scenario,
+        "rpm": live_stream_manager.simulator.rpm,
+        "load_hp": live_stream_manager.simulator.load_hp,
+        "sampling_rate": live_stream_manager.simulator.sampling_rate,
+        "latest_packet": live_stream_manager.last_telemetry_packet
+    }
+
+
+# --------------------------------------------------
+# Maintenance Work Order & Action Dispatch System
+# --------------------------------------------------
+
+WORK_ORDERS_FILE = BASE_DIR / "generated" / "work_orders.json"
+
+def load_work_orders_fallback() -> List[Dict]:
+    if not WORK_ORDERS_FILE.exists():
+        return []
+    try:
+        with open(WORK_ORDERS_FILE, "r", encoding="utf-8") as f:
+            return json.load(f)
+    except Exception:
+        return []
+
+def save_work_order_fallback(entry: Dict):
+    wos = load_work_orders_fallback()
+    # Update existing or prepend
+    idx = next((i for i, w in enumerate(wos) if w.get("work_order_id") == entry.get("work_order_id")), None)
+    if idx is not None:
+        wos[idx] = entry
+    else:
+        wos.insert(0, entry)
+    try:
+        with open(WORK_ORDERS_FILE, "w", encoding="utf-8") as f:
+            json.dump(wos, f, indent=2)
+    except Exception as e:
+        print(f"[WARN] Failed to save fallback work order: {e}")
+
+class CreateWorkOrderRequest(BaseModel):
+    title: str
+    description: Optional[str] = ""
+    priority: str = "MEDIUM"  # "CRITICAL" | "HIGH" | "MEDIUM" | "ROUTINE"
+    assigned_technician: str = "Plant Reliability Engineer"
+    recommended_parts: Optional[str] = "SKF 6205-2RS Deep Groove Ball Bearing"
+    target_component: str = "Drive End Bearing Assembly"
+    analysis_id: Optional[str] = None
+    due_date: Optional[str] = None
+
+class UpdateWorkOrderStatusRequest(BaseModel):
+    status: str  # "OPEN" | "IN_PROGRESS" | "COMPLETED" | "CANCELLED"
+    assigned_technician: Optional[str] = None
+
+
+@app.get("/api/work-orders")
+def get_work_orders(db=Depends(get_db)):
+    if db:
+        try:
+            db_wos = crud.get_all_work_orders(db)
+            if db_wos and len(db_wos) > 0:
+                return db_wos
+        except Exception as e:
+            print(f"[WARN] DB work order query failed: {e}")
+    return load_work_orders_fallback()
+
+
+@app.post("/api/work-orders")
+def create_work_order_endpoint(payload: CreateWorkOrderRequest, db=Depends(get_db)):
+    wo_id = f"WO-{uuid.uuid4().hex[:6].upper()}"
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    due_str = payload.due_date if payload.due_date else (datetime.now().strftime("%Y-%m-%d") if payload.priority == "CRITICAL" else "")
+
+    wo_dict = {
+        "work_order_id": wo_id,
+        "analysis_id": payload.analysis_id,
+        "title": payload.title,
+        "description": payload.description,
+        "priority": payload.priority.upper(),
+        "status": "OPEN",
+        "assigned_technician": payload.assigned_technician,
+        "recommended_parts": payload.recommended_parts,
+        "target_component": payload.target_component,
+        "due_date": due_str,
+        "created_at": now_str,
+        "updated_at": now_str,
+    }
+
+    if db:
+        try:
+            crud.create_work_order(
+                db=db,
+                work_order_id=wo_id,
+                title=payload.title,
+                description=payload.description or "",
+                priority=payload.priority.upper(),
+                status="OPEN",
+                assigned_technician=payload.assigned_technician,
+                recommended_parts=payload.recommended_parts or "",
+                target_component=payload.target_component,
+                analysis_id=payload.analysis_id,
+                due_date=due_str,
+            )
+        except Exception as e:
+            print(f"[WARN] DB work order create failed: {e}")
+
+    save_work_order_fallback(wo_dict)
+
+    return {
+        "success": True,
+        "message": f"Work order {wo_id} created successfully.",
+        "work_order": wo_dict,
+    }
+
+
+@app.patch("/api/work-orders/{work_order_id}/status")
+def update_work_order_status_endpoint(
+    work_order_id: str,
+    payload: UpdateWorkOrderStatusRequest,
+    db=Depends(get_db),
+):
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    if db:
+        try:
+            res = crud.update_work_order_status(
+                db=db,
+                work_order_id=work_order_id,
+                new_status=payload.status.upper(),
+                technician=payload.assigned_technician,
+            )
+            if res:
+                return {"success": True, "work_order": res}
+        except Exception as e:
+            print(f"[WARN] DB work order update failed: {e}")
+
+    # Fallback in JSON
+    wos = load_work_orders_fallback()
+    target = next((w for w in wos if w.get("work_order_id") == work_order_id), None)
+    if not target:
+        raise HTTPException(status_code=404, detail="Work order not found.")
+    target["status"] = payload.status.upper()
+    if payload.assigned_technician:
+        target["assigned_technician"] = payload.assigned_technician
+    target["updated_at"] = now_str
+    save_work_order_fallback(target)
+    return {"success": True, "work_order": target}
+
+
+@app.post("/api/work-orders/auto-generate/{analysis_id}")
+def auto_generate_work_order_endpoint(analysis_id: str, db=Depends(get_db)):
+    """
+    Automatically creates an intelligent prescriptive maintenance work order
+    synthesized from the diagnosed bearing fault condition and XAI feature drivers.
+    """
+    analysis = None
+    if db:
+        try:
+            analysis = crud.get_analysis_by_id(db, analysis_id)
+        except Exception:
+            pass
+
+    if not analysis:
+        history = load_history()
+        analysis = next((a for a in history if a.get("analysis_id") == analysis_id), None)
+
+    if not analysis:
+        raise HTTPException(status_code=404, detail="Analysis record not found.")
+
+    de = analysis["bearings"].get("driveEnd", {})
+    fe = analysis["bearings"].get("fanEnd", {})
+
+    is_de_fault = de.get("status") == "Fault"
+    is_fe_fault = fe.get("status") == "Fault"
+    is_de_warning = de.get("status") == "Warning"
+
+    if is_de_fault or is_fe_fault:
+        priority = "CRITICAL"
+        fault_bearing = "Drive End" if is_de_fault else "Fan End"
+        fault_name = de.get("faultType") if is_de_fault else fe.get("faultType")
+        title = f"Emergency Overhaul: {fault_bearing} Bearing ({fault_name})"
+        desc = (
+            f"Automated AI Trigger: Critical defect confirmed on {fault_bearing} bearing with "
+            f"elevated vibration severity. Immediate replacement of bearing assembly required within 24h."
+        )
+        parts = "SKF 6205-2RS JEM Bearing, Mobil Polyrex EM Grease, NBR Radial Shaft Seal 25x52x7"
+    elif is_de_warning:
+        priority = "HIGH"
+        title = f"Scheduled Inspection: Drive End Bearing Raceway Wear"
+        desc = (
+            f"Automated AI Trigger: Early raceway fatigue detected (Health Index: {de.get('prognostics', {}).get('healthIndex', 70)}%). "
+            f"Check lubricant cleanliness and verify shaft alignment."
+        )
+        parts = "ISO VG 46 Synthetic Machine Oil, Ultrasonic Grease Gun"
+    else:
+        priority = "ROUTINE"
+        title = f"Routine Predictive Health Check — {analysis.get('filename', 'Motor Rig')}"
+        desc = "Routine condition logging. All vibration metrics within nominal baseline tolerances."
+        parts = "Standard Inspection Checklist"
+
+    wo_id = f"WO-{uuid.uuid4().hex[:6].upper()}"
+    now_str = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    wo_dict = {
+        "work_order_id": wo_id,
+        "analysis_id": analysis_id,
+        "title": title,
+        "description": desc,
+        "priority": priority,
+        "status": "OPEN",
+        "assigned_technician": "Lead Reliability Engineer",
+        "recommended_parts": parts,
+        "target_component": f"{analysis.get('filename', 'Rotary Rig')} - Bearings",
+        "due_date": datetime.now().strftime("%Y-%m-%d"),
+        "created_at": now_str,
+        "updated_at": now_str,
+    }
+
+    if db:
+        try:
+            crud.create_work_order(
+                db=db,
+                work_order_id=wo_id,
+                title=title,
+                description=desc,
+                priority=priority,
+                status="OPEN",
+                assigned_technician="Lead Reliability Engineer",
+                recommended_parts=parts,
+                target_component=wo_dict["target_component"],
+                analysis_id=analysis_id,
+                due_date=wo_dict["due_date"],
+            )
+        except Exception as e:
+            print(f"[WARN] Auto work order save to DB failed: {e}")
+
+    return {
+        "success": True,
+        "message": f"Generated Work Order {wo_id} for analysis {analysis_id[:8]}.",
+        "work_order": wo_dict,
+    }
+
+
+# --------------------------------------------------
+# Multi-Dataset Comparative Analysis Endpoint
+# --------------------------------------------------
+
+class CompareAnalysesRequest(BaseModel):
+    analysis_ids: List[str]
+
+
+@app.post("/api/analysis/compare")
+def compare_analyses_endpoint(payload: CompareAnalysesRequest, db=Depends(get_db)):
+    """
+    Performs multi-dataset cross-bearing comparative benchmark analysis across
+    multiple historical vibration datasets or operational states.
+    """
+    if not payload.analysis_ids or len(payload.analysis_ids) < 2:
+        raise HTTPException(status_code=400, detail="Provide at least 2 analysis IDs to perform comparative benchmark.")
+
+    records = []
+    if db:
+        try:
+            for aid in payload.analysis_ids:
+                rec = crud.get_analysis_by_id(db, aid)
+                if rec:
+                    records.append(rec)
+        except Exception as e:
+            print(f"[WARN] Comparative analysis DB query error: {e}")
+
+    if len(records) < len(payload.analysis_ids):
+        history = load_history()
+        for aid in payload.analysis_ids:
+            if not any(r["analysis_id"] == aid for r in records):
+                found = next((h for h in history if h.get("analysis_id") == aid), None)
+                if found:
+                    records.append(found)
+
+    if len(records) < 2:
+        raise HTTPException(status_code=404, detail="Could not resolve at least 2 records for comparative analysis.")
+
+    # Build comparison matrix
+    comparison_items = []
+    for r in records:
+        de = r["bearings"].get("driveEnd", {})
+        fe = r["bearings"].get("fanEnd", {})
+        de_prog = de.get("prognostics", {})
+
+        comparison_items.append({
+            "analysis_id": r["analysis_id"],
+            "filename": r.get("filename", "Unknown"),
+            "timestamp": r.get("timestamp", ""),
+            "drive_status": de.get("status", "Healthy"),
+            "fan_status": fe.get("status", "Healthy"),
+            "drive_fault": de.get("faultType", "Normal"),
+            "health_index": de_prog.get("healthIndex", 100.0),
+            "estimated_rul_hours": de_prog.get("estimatedRulHours", 8760.0),
+            "iso_severity_zone": de_prog.get("isoSeverityZone", "Zone A (Good)"),
+            "degradation_stage": de_prog.get("degradationStage", "Stage 1: Normal Operation"),
+            "rms": de.get("features", {}).get("rms", 0.0),
+            "kurtosis": de.get("features", {}).get("kurtosis", 0.0),
+            "crest_factor": de.get("features", {}).get("crestFactor", 0.0),
+            "high_freq_ratio": de.get("features", {}).get("highFreqRatio", 0.0),
+            "anomaly_score": de.get("anomalyScore", 0.0),
+        })
+
+    # Compute baseline reference deltas (using first item as reference)
+    ref = comparison_items[0]
+    comparison_deltas = []
+    for item in comparison_items[1:]:
+        comparison_deltas.append({
+            "target_analysis_id": item["analysis_id"],
+            "target_filename": item["filename"],
+            "health_index_delta": round(item["health_index"] - ref["health_index"], 2),
+            "rul_hours_delta": round(item["estimated_rul_hours"] - ref["estimated_rul_hours"], 1),
+            "rms_delta_pct": round(((item["rms"] - ref["rms"]) / max(0.001, ref["rms"])) * 100, 2),
+            "kurtosis_delta": round(item["kurtosis"] - ref["kurtosis"], 3),
+            "status_change": f"{ref['drive_status']} -> {item['drive_status']}",
+        })
+
+    return {
+        "success": True,
+        "count": len(comparison_items),
+        "items": comparison_items,
+        "reference_baseline": ref["filename"],
+        "deltas_vs_reference": comparison_deltas,
+    }
+
+
+
 

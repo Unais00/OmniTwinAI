@@ -15,6 +15,7 @@ import {
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import { useAnalysis } from "../context/AnalysisContext";
+import { LiveStreamControlBar } from "../components/live/LiveStreamControlBar";
 import type { DatasetPreview } from "../context/AnalysisContext";
 import "../styles/upload.css";
 
@@ -290,15 +291,18 @@ const Upload = () => {
         <main className="dashboard-content">
 
           {/* ── Page heading ── */}
-          <div className="page-heading">
+          <div className="page-heading" style={{ marginBottom: "14px" }}>
             <div>
-              <div className="page-eyebrow">Dataset Management</div>
-              <h1 className="page-title">Upload &amp; Validate</h1>
+              <div className="page-eyebrow">Dataset Management &amp; Sensor Telemetry</div>
+              <h1 className="page-title">Upload &amp; Live Telemetry</h1>
               <p className="page-description">
-                Upload a CWRU MATLAB dataset to validate signals, extract FFT features, and run AI Anomaly Detection.
+                Upload a CWRU MATLAB dataset or connect to the <strong>Live Real-Time Sensor Stream</strong> for continuous vibration monitoring and AI Anomaly Detection.
               </p>
             </div>
           </div>
+
+          {/* Mode Switcher & Real-Time Fault Injector Bar */}
+          <LiveStreamControlBar />
 
           {/* ── Upload zone panel ── */}
           <section className="dashboard-panel">

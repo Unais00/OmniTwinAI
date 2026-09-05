@@ -4,7 +4,7 @@ import secrets
 from datetime import datetime
 from typing import List, Optional, Dict, Any
 from sqlalchemy.orm import Session
-from models import User, Asset, DatasetRecord, AnalysisRecordModel, BearingFeatureModel, ReportRecordModel
+from models import User, Asset, DatasetRecord, AnalysisRecordModel, BearingFeatureModel, ReportRecordModel, WorkOrderModel
 
 
 # --------------------------------------------------
@@ -221,6 +221,7 @@ def save_analysis_record(
         for pos_key, b_data in bearings_data.items():
             features = b_data.get("features", {})
             shap_dict = b_data.get("shapValues", {})
+            prognostics = b_data.get("prognostics", {})
 
             bearing_feat = BearingFeatureModel(
                 analysis_id=analysis_id,
@@ -237,6 +238,13 @@ def save_analysis_record(
                 variance=float(features.get("variance", 0.0)),
                 high_freq_ratio=float(features.get("highFreqRatio", 0.0)),
                 spectral_centroid_hz=float(features.get("spectralCentroidHz", 0.0)),
+                health_index=float(prognostics.get("healthIndex", 100.0)),
+                estimated_rul_hours=float(prognostics.get("estimatedRulHours", 8760.0)),
+                rul_confidence_lower=float(prognostics.get("rulConfidenceLower", 7000.0)),
+                rul_confidence_upper=float(prognostics.get("rulConfidenceUpper", 10000.0)),
+                degradation_stage=str(prognostics.get("degradationStage", "Normal Operation")),
+                iso_severity_zone=str(prognostics.get("isoSeverityZone", "Zone A (Good)")),
+                trajectory_json=json.dumps(prognostics.get("trajectory", [])) if prognostics.get("trajectory") else None,
                 shap_values_json=json.dumps(shap_dict) if shap_dict else None,
             )
             db.add(bearing_feat)
@@ -276,6 +284,13 @@ def get_analysis_history(db: Session, limit: int = 50) -> List[Dict[str, Any]]:
                     except Exception:
                         shap_parsed = {}
 
+                traj_parsed = []
+                if hasattr(bf, "trajectory_json") and bf.trajectory_json:
+                    try:
+                        traj_parsed = json.loads(bf.trajectory_json)
+                    except Exception:
+                        traj_parsed = []
+
                 bearings_map[bf.position] = {
                     "status": bf.status,
                     "confidence": bf.confidence,
@@ -283,6 +298,15 @@ def get_analysis_history(db: Session, limit: int = 50) -> List[Dict[str, Any]]:
                     "anomalyScore": bf.anomaly_score,
                     "anomalyPercentage": bf.anomaly_percentage,
                     "threatExplanation": bf.threat_explanation or "",
+                    "prognostics": {
+                        "healthIndex": getattr(bf, "health_index", 100.0) or 100.0,
+                        "estimatedRulHours": getattr(bf, "estimated_rul_hours", 8760.0) or 8760.0,
+                        "rulConfidenceLower": getattr(bf, "rul_confidence_lower", 7000.0) or 7000.0,
+                        "rulConfidenceUpper": getattr(bf, "rul_confidence_upper", 10000.0) or 10000.0,
+                        "degradationStage": getattr(bf, "degradation_stage", "Normal Operation") or "Normal Operation",
+                        "isoSeverityZone": getattr(bf, "iso_severity_zone", "Zone A (Good)") or "Zone A (Good)",
+                        "trajectory": traj_parsed
+                    },
                     "features": {
                         "rms": bf.rms,
                         "kurtosis": bf.kurtosis,
@@ -327,6 +351,13 @@ def get_analysis_by_id(db: Session, analysis_id: str) -> Optional[Dict[str, Any]
                 except Exception:
                     shap_parsed = {}
 
+            traj_parsed = []
+            if hasattr(bf, "trajectory_json") and bf.trajectory_json:
+                try:
+                    traj_parsed = json.loads(bf.trajectory_json)
+                except Exception:
+                    traj_parsed = []
+
             bearings_map[bf.position] = {
                 "status": bf.status,
                 "confidence": bf.confidence,
@@ -334,6 +365,15 @@ def get_analysis_by_id(db: Session, analysis_id: str) -> Optional[Dict[str, Any]
                 "anomalyScore": bf.anomaly_score,
                 "anomalyPercentage": bf.anomaly_percentage,
                 "threatExplanation": bf.threat_explanation or "",
+                "prognostics": {
+                    "healthIndex": getattr(bf, "health_index", 100.0) or 100.0,
+                    "estimatedRulHours": getattr(bf, "estimated_rul_hours", 8760.0) or 8760.0,
+                    "rulConfidenceLower": getattr(bf, "rul_confidence_lower", 7000.0) or 7000.0,
+                    "rulConfidenceUpper": getattr(bf, "rul_confidence_upper", 10000.0) or 10000.0,
+                    "degradationStage": getattr(bf, "degradation_stage", "Normal Operation") or "Normal Operation",
+                    "isoSeverityZone": getattr(bf, "iso_severity_zone", "Zone A (Good)") or "Zone A (Good)",
+                    "trajectory": traj_parsed
+                },
                 "features": {
                     "rms": bf.rms,
                     "kurtosis": bf.kurtosis,
@@ -385,3 +425,100 @@ def save_report_record(
         db.rollback()
         print(f"[WARNING] Error saving report record to DB: {e}")
         return None
+
+
+# --------------------------------------------------
+# Work Order Operations
+# --------------------------------------------------
+
+def create_work_order(
+    db: Session,
+    work_order_id: str,
+    title: str,
+    description: str,
+    priority: str = "MEDIUM",
+    status: str = "OPEN",
+    assigned_technician: str = "Plant Maintenance Team",
+    recommended_parts: str = "",
+    target_component: str = "Rotary Motor Bearings",
+    analysis_id: Optional[str] = None,
+    due_date: Optional[str] = None,
+) -> Optional[WorkOrderModel]:
+    if db is None:
+        return None
+    try:
+        wo = WorkOrderModel(
+            work_order_id=work_order_id,
+            analysis_id=analysis_id,
+            title=title,
+            description=description,
+            priority=priority,
+            status=status,
+            assigned_technician=assigned_technician,
+            recommended_parts=recommended_parts,
+            target_component=target_component,
+            due_date=due_date,
+            created_at=datetime.utcnow(),
+            updated_at=datetime.utcnow(),
+        )
+        db.add(wo)
+        db.commit()
+        db.refresh(wo)
+        return wo
+    except Exception as e:
+        db.rollback()
+        print(f"[WARNING] Error creating work order in DB: {e}")
+        return None
+
+
+def get_all_work_orders(db: Session, limit: int = 100) -> List[Dict[str, Any]]:
+    if db is None:
+        return []
+    try:
+        records = db.query(WorkOrderModel).order_by(WorkOrderModel.created_at.desc()).limit(limit).all()
+        return [
+            {
+                "work_order_id": r.work_order_id,
+                "analysis_id": r.analysis_id,
+                "title": r.title,
+                "description": r.description,
+                "priority": r.priority,
+                "status": r.status,
+                "assigned_technician": r.assigned_technician,
+                "recommended_parts": r.recommended_parts,
+                "target_component": r.target_component,
+                "due_date": r.due_date,
+                "created_at": r.created_at.strftime("%Y-%m-%d %H:%M:%S") if r.created_at else "",
+                "updated_at": r.updated_at.strftime("%Y-%m-%d %H:%M:%S") if r.updated_at else "",
+            }
+            for r in records
+        ]
+    except Exception as e:
+        print(f"[WARNING] Error querying work orders: {e}")
+        return []
+
+
+def update_work_order_status(db: Session, work_order_id: str, new_status: str, technician: Optional[str] = None) -> Optional[Dict[str, Any]]:
+    if db is None:
+        return None
+    try:
+        wo = db.query(WorkOrderModel).filter(WorkOrderModel.work_order_id == work_order_id).first()
+        if not wo:
+            return None
+        wo.status = new_status
+        if technician:
+            wo.assigned_technician = technician
+        wo.updated_at = datetime.utcnow()
+        db.commit()
+        db.refresh(wo)
+        return {
+            "work_order_id": wo.work_order_id,
+            "status": wo.status,
+            "assigned_technician": wo.assigned_technician,
+            "updated_at": wo.updated_at.strftime("%Y-%m-%d %H:%M:%S") if wo.updated_at else "",
+        }
+    except Exception as e:
+        db.rollback()
+        print(f"[WARNING] Error updating work order: {e}")
+        return None
+

@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { AnalysisProvider } from "./context/AnalysisContext";
 import { ThemeProvider } from "./context/ThemeContext";
+import { LiveStreamProvider } from "./context/LiveStreamContext";
 import "./App.css";
 import "./styles/global.css";
 
@@ -12,7 +13,9 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <BrowserRouter>
       <ThemeProvider>
         <AnalysisProvider>
-          <App />
+          <LiveStreamProvider>
+            <App />
+          </LiveStreamProvider>
         </AnalysisProvider>
       </ThemeProvider>
     </BrowserRouter>

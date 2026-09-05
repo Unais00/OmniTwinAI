@@ -36,9 +36,9 @@ for mat_path in sorted(glob.glob("CWRU/Normal/*.mat")):
     df = pd.read_csv(csv_file)
     sig = df["DE_vibration"].values
     diag = run_isolation_forest_and_xai(sig, 12000.0, "Drive End")
-    print(f"[{fname}] -> Status: {diag['status']} | Confidence: {diag['confidence']}% | Anomaly: {diag['anomalyPercentage']}% | Score: {diag['anomalyScore']} | Fault: {diag['faultType']}")
+    print(f"[{fname}] -> Status: {diag['status']} | Conf: {diag['confidence']}% | Health: {diag['prognostics']['healthIndex']}% | RUL: {diag['prognostics']['estimatedRulHours']}h | Stage: {diag['prognostics']['degradationStage']}")
 
-print("\n=== 4. Testing Fault Detection on a high vibration signal ===")
+print("\n=== 4. Testing Fault Detection & RUL on a high vibration signal ===")
 # Generate a test signal with high impulse fault shocks
 t = np.linspace(0, 10, 120000) if "np" in dir() else pd.Series(range(120000))
 import numpy as np
@@ -47,7 +47,9 @@ t = np.linspace(0, 10, 120000)
 fault_sig = 0.25 * np.sin(2 * np.pi * 30 * t) + np.random.normal(0, 0.2, len(t))
 fault_sig[::400] += np.random.choice([2.5, -2.5, 3.0], len(fault_sig[::400]))
 fault_diag = run_isolation_forest_and_xai(fault_sig, 12000.0, "Drive End")
-print(f"[Fault Test Signal] -> Status: {fault_diag['status']} | Confidence: {fault_diag['confidence']}% | Anomaly: {fault_diag['anomalyPercentage']}% | Score: {fault_diag['anomalyScore']} | Fault: {fault_diag['faultType']}")
+print(f"[Fault Test Signal] -> Status: {fault_diag['status']} | Confidence: {fault_diag['confidence']}% | Health Index: {fault_diag['prognostics']['healthIndex']}% | RUL: {fault_diag['prognostics']['estimatedRulHours']} hrs | Stage: {fault_diag['prognostics']['degradationStage']}")
+print(f"  ISO Severity Zone: {fault_diag['prognostics']['isoSeverityZone']}")
+print(f"  Projected Trajectory Steps: {len(fault_diag['prognostics']['trajectory'])} points (T0 to T+{fault_diag['prognostics']['estimatedRulHours']}h)")
 print(f"  Top SHAP anomaly drivers: {list(fault_diag['shapValues'].items())[:3]}")
 
 print("\nALL VERIFICATIONS COMPLETED SUCCESSFULLY!")

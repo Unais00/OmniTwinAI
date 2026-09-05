@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { useGLTF, Text } from "@react-three/drei";
+import { useEffect, useRef, useState } from "react";
+import { useGLTF, Text, Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 
 export default function Bearing({
@@ -12,11 +12,15 @@ export default function Bearing({
   vibrationIntensity = 1.0,
   wireframe = false,
   isLightMode = false,
+  explodedRatio = 0.0,
+  faultType = "",
   labelY = -24,
   statusY = -31,
 }) {
   const { scene } = useGLTF(model);
   const modelRef = useRef();
+  const hotspotRef = useRef();
+  const [hovered, setHovered] = useState(false);
 
   // Status Base Color
   const statusColor =
@@ -38,6 +42,7 @@ export default function Bearing({
   const themeConfig = themeTintMap[colorScheme] || themeTintMap.electric;
 
   useEffect(() => {
+    let index = 0;
     scene.traverse((child) => {
       if (child.isMesh && child.material) {
         child.material = child.material.clone();
@@ -49,6 +54,13 @@ export default function Bearing({
           child.material.emissive.set(themeConfig.emissive);
           child.material.emissiveIntensity = 0.25;
         }
+
+        // Store original base local position if not stored
+        if (!child.userData.origZ) {
+          child.userData.origZ = child.position.z;
+          child.userData.origX = child.position.x;
+          child.userData.meshIndex = index++;
+        }
       }
     });
   }, [scene, statusColor, colorScheme, wireframe, themeConfig]);
@@ -58,6 +70,14 @@ export default function Bearing({
 
     // Normal bearing rotation scaled by configured speed multiplier
     modelRef.current.rotation.x += delta * speed * 2.0;
+
+    // Apply Exploded View axial offsets to individual sub-meshes
+    scene.traverse((child) => {
+      if (child.isMesh && child.userData.origZ !== undefined) {
+        const offsetMultiplier = (child.userData.meshIndex % 3) - 1; // -1, 0, 1
+        child.position.z = child.userData.origZ + offsetMultiplier * (explodedRatio * 18.0);
+      }
+    });
 
     // Fault vibration oscillation scaled by vibration intensity
     if (status === "Fault") {
@@ -73,18 +93,87 @@ export default function Bearing({
       modelRef.current.position.y = 0;
       modelRef.current.position.z = 0;
     }
+
+    // Pulsate Defect Hotspot
+    if (hotspotRef.current && (status === "Fault" || status === "Warning")) {
+      const pulse = 1.0 + Math.sin(state.clock.elapsedTime * 6.0) * 0.15;
+      hotspotRef.current.scale.set(pulse, pulse, pulse);
+    }
   });
 
   const labelTextColor = isLightMode ? "#0f172a" : "#ffffff";
   const labelOutlineColor = isLightMode ? "#ffffff" : "#030712";
   const statusOutlineColor = isLightMode ? "#ffffff" : "#030712";
 
+  // Simulated thermal surface temperature based on condition
+  const surfaceTemp = status === "Fault" ? "74.8°C (High)" : status === "Warning" ? "56.2°C (Elevated)" : "38.5°C (Nominal)";
+
   return (
-    <group position={position}>
+    <group
+      position={position}
+      onPointerOver={(e) => {
+        e.stopPropagation();
+        setHovered(true);
+      }}
+      onPointerOut={() => setHovered(false)}
+    >
       {/* Bearing 3D model */}
       <group ref={modelRef}>
         <primitive object={scene} />
+
+        {/* Dynamic Defect Hotspot Glow Mesh for Fault & Warning modes */}
+        {(status === "Fault" || status === "Warning") && (
+          <group ref={hotspotRef} position={[0, 0, 0]}>
+            {/* Glowing defect torus aura encircling the inner/outer raceway */}
+            <mesh rotation={[Math.PI / 2, 0, 0]}>
+              <torusGeometry args={[14.5, 1.2, 16, 32]} />
+              <meshStandardMaterial
+                color={statusColor}
+                emissive={statusColor}
+                emissiveIntensity={status === "Fault" ? 2.5 : 1.4}
+                transparent
+                opacity={status === "Fault" ? 0.75 : 0.5}
+                wireframe={wireframe}
+              />
+            </mesh>
+          </group>
+        )}
       </group>
+
+      {/* On-Hover 3D Spatial Telemetry HUD Tag */}
+      {hovered && (
+        <Html position={[0, 18, 0]} center distanceFactor={180}>
+          <div
+            style={{
+              padding: "8px 12px",
+              borderRadius: "8px",
+              background: "rgba(15, 23, 42, 0.92)",
+              border: `1px solid ${statusColor}`,
+              boxShadow: `0 0 16px ${statusColor}50`,
+              color: "#f8fafc",
+              fontSize: "11px",
+              whiteSpace: "nowrap",
+              pointerEvents: "none",
+              backdropFilter: "blur(8px)",
+            }}
+          >
+            <div style={{ fontWeight: 800, color: statusColor, marginBottom: "2px" }}>
+              {name} · {status}
+            </div>
+            <div style={{ color: "#94a3b8", fontSize: "10px" }}>
+              Surface Temp: <strong style={{ color: "#f8fafc" }}>{surfaceTemp}</strong>
+            </div>
+            <div style={{ color: "#94a3b8", fontSize: "10px" }}>
+              Defect: <strong style={{ color: "#f8fafc" }}>{faultType || (status === "Healthy" ? "Nominal" : "Raceway Fatigue")}</strong>
+            </div>
+            {explodedRatio > 0 && (
+              <div style={{ color: "#38bdf8", fontSize: "9.5px", marginTop: "2px" }}>
+                Exploded View: {(explodedRatio * 100).toFixed(0)}%
+              </div>
+            )}
+          </div>
+        </Html>
+      )}
 
       {/* Bearing name label */}
       <Text

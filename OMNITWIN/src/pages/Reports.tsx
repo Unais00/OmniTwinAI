@@ -16,6 +16,7 @@ import {
 
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
+import { WorkOrderModal } from "../components/cards/WorkOrderModal";
 import { useAnalysis, type AnalysisRecord } from "../context/AnalysisContext";
 import "../styles/dashboard.css";
 import "../styles/upload.css";
@@ -26,6 +27,7 @@ const Reports = () => {
   const { history, fetchHistory, isLoadingHistory, setLatestAnalysis } = useAnalysis();
   const [selectedReport, setSelectedReport] = useState<AnalysisRecord | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
+  const [showWorkOrderModal, setShowWorkOrderModal] = useState(false);
 
   useEffect(() => {
     fetchHistory();
@@ -93,6 +95,25 @@ const Reports = () => {
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+              <button
+                type="button"
+                onClick={() => setShowWorkOrderModal(true)}
+                className="upload-button"
+                style={{
+                  background: "linear-gradient(135deg, #2563eb, #38bdf8)",
+                  color: "#ffffff",
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: "8px",
+                  cursor: "pointer",
+                  border: "none",
+                  boxShadow: "0 2px 10px rgba(37, 99, 235, 0.4)",
+                }}
+              >
+                <FaTools />
+                <span>Work Orders Dispatch</span>
+              </button>
+
               <button
                 type="button"
                 onClick={() => fetchHistory()}
@@ -591,6 +612,15 @@ const Reports = () => {
 
         </main>
       </div>
+
+      {/* Work Order Modal */}
+      <WorkOrderModal
+        isOpen={showWorkOrderModal}
+        onClose={() => setShowWorkOrderModal(false)}
+        defaultAnalysisId={selectedReport?.analysis_id}
+        defaultTitle={`Maintenance: ${selectedReport?.filename || "Industrial Motor Rig"}`}
+        defaultComponent={`${selectedReport?.filename || "CWRU Rig"} - Bearings`}
+      />
     </div>
   );
 };

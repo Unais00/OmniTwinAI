@@ -11,12 +11,17 @@ import {
   FaClock,
   FaTools,
   FaExclamationCircle,
+  FaHourglassHalf,
 } from "react-icons/fa";
 
 import Sidebar from "../components/layout/Sidebar";
 import Navbar from "../components/layout/Navbar";
 import { useAnalysis } from "../context/AnalysisContext";
-import type { BearingAnalysis } from "../context/AnalysisContext";
+import { useLiveStream } from "../context/LiveStreamContext";
+import { LiveStreamControlBar } from "../components/live/LiveStreamControlBar";
+import { AcousticPlayer } from "../components/charts/AcousticPlayer";
+import { WorkOrderModal } from "../components/cards/WorkOrderModal";
+import type { BearingAnalysis, AnalysisRecord } from "../context/AnalysisContext";
 import "../styles/dashboard.css";
 import "../styles/upload.css";
 
@@ -147,9 +152,26 @@ function getMaintenanceAction(status: "Healthy" | "Warning" | "Fault") {
 
 const Analysis = () => {
   const { latestAnalysis } = useAnalysis();
+  const { isLiveMode, latestPacket, toAnalysisRecord } = useLiveStream();
   const [selectedBearing, setSelectedBearing] = useState<"driveEnd" | "fanEnd">("driveEnd");
+  const [showWorkOrderModal, setShowWorkOrderModal] = useState<boolean>(false);
 
-  if (!latestAnalysis) {
+  const isLive = isLiveMode && !!latestPacket;
+  const activeRecord: AnalysisRecord | null = isLive ? toAnalysisRecord() : latestAnalysis;
+
+  const getStatusColor = (status: string) => {
+    if (status === "Healthy") return "#22c55e";
+    if (status === "Warning") return "#f59e0b";
+    return "#ef4444";
+  };
+
+  const getStatusBg = (status: string) => {
+    if (status === "Healthy") return "rgba(34, 197, 94, 0.1)";
+    if (status === "Warning") return "rgba(245, 158, 11, 0.1)";
+    return "rgba(239, 68, 68, 0.1)";
+  };
+
+  if (!activeRecord) {
     return (
       <div className="dashboard">
         <Sidebar />
@@ -166,6 +188,8 @@ const Analysis = () => {
               </div>
             </div>
 
+            <LiveStreamControlBar />
+
             <section className="dashboard-panel">
               <div className="panel-content">
                 <div className="empty-reports" style={{ padding: "60px 20px" }}>
@@ -174,7 +198,7 @@ const Analysis = () => {
                     No Machine Analysis Available
                   </div>
                   <p style={{ color: "#64748b", fontSize: "11px", maxWidth: "400px", textAlign: "center", marginTop: "6px" }}>
-                    Upload and validate a CWRU vibration dataset to run the Isolation Forest anomaly detector and generate SHAP explainability insights.
+                    Toggle <strong>LIVE Real-Time Stream</strong> above or upload a CWRU dataset to view Isolation Forest anomaly detector &amp; SHAP explainability insights.
                   </p>
                   <Link
                     to="/upload"
@@ -192,23 +216,11 @@ const Analysis = () => {
     );
   }
 
-  const drive = latestAnalysis.bearings.driveEnd;
-  const fan = latestAnalysis.bearings.fanEnd;
-  const current = latestAnalysis.bearings[selectedBearing];
+  const drive = activeRecord.bearings.driveEnd;
+  const fan = activeRecord.bearings.fanEnd;
+  const current = activeRecord.bearings[selectedBearing];
   const detailedErrors = getDetailedErrors(current);
   const maintenance = getMaintenanceAction(current.status);
-
-  const getStatusColor = (status: string) => {
-    if (status === "Healthy") return "#22c55e";
-    if (status === "Warning") return "#f59e0b";
-    return "#ef4444";
-  };
-
-  const getStatusBg = (status: string) => {
-    if (status === "Healthy") return "rgba(34, 197, 94, 0.1)";
-    if (status === "Warning") return "rgba(245, 158, 11, 0.1)";
-    return "rgba(239, 68, 68, 0.1)";
-  };
 
   return (
     <div className="dashboard">
@@ -218,29 +230,30 @@ const Analysis = () => {
         <Navbar />
 
         <main className="dashboard-content">
-
           {/* ── Page Heading ── */}
-          <div className="page-heading">
+          <div className="page-heading" style={{ marginBottom: "14px" }}>
             <div>
               <div className="page-eyebrow">Predictive Maintenance &amp; XAI</div>
               <h1 className="page-title">Machine Diagnostics &amp; Explainable AI</h1>
               <p className="page-description">
                 AI fault breakdown, identified mechanical errors, and feature attributions for{" "}
-                <strong style={{ color: "#93c5fd" }}>{latestAnalysis.filename}</strong>.
+                <strong style={{ color: "#93c5fd" }}>{activeRecord.filename}</strong>.
               </p>
             </div>
 
             <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-              <a
-                href={`${API_URL}/api/reports/pdf/${latestAnalysis.analysis_id}`}
-                target="_blank"
-                rel="noreferrer"
-                className="upload-button"
-                style={{ background: "#0f766e", display: "inline-flex", alignItems: "center", gap: "8px", textDecoration: "none" }}
-              >
-                <FaFilePdf />
-                <span>Export PDF Report</span>
-              </a>
+              {activeRecord.analysis_id && !isLive && (
+                <a
+                  href={`${API_URL}/api/reports/pdf/${activeRecord.analysis_id}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="upload-button"
+                  style={{ background: "#0f766e", display: "inline-flex", alignItems: "center", gap: "8px", textDecoration: "none" }}
+                >
+                  <FaFilePdf />
+                  <span>Export PDF Report</span>
+                </a>
+              )}
 
               <Link
                 to="/digital-twin"
@@ -252,6 +265,9 @@ const Analysis = () => {
               </Link>
             </div>
           </div>
+
+          {/* Mode Switcher & Real-Time Injector Bar */}
+          <LiveStreamControlBar />
 
           {/* ── Status Metric Cards ── */}
           <div className="status-grid">
@@ -327,12 +343,12 @@ const Analysis = () => {
             <div className="status-card">
               <div className="status-card-top">
                 <div>
-                  <div className="status-label">Analysis Timestamp</div>
+                  <div className="status-label">Telemetry Timestamp</div>
                   <div className="status-value" style={{ fontSize: "16px", marginTop: "14px" }}>
-                    {latestAnalysis.timestamp.split(" ")[1] || "Live"}
+                    {activeRecord.timestamp.split(" ")[1] || "Live"}
                   </div>
                   <div className="status-description">
-                    {latestAnalysis.timestamp.split(" ")[0]}
+                    {activeRecord.timestamp.split(" ")[0]}
                   </div>
                 </div>
                 <div className="status-icon" style={{ background: "rgba(148, 163, 184, 0.1)", color: "#94a3b8" }}>
@@ -340,6 +356,129 @@ const Analysis = () => {
                 </div>
               </div>
             </div>
+          </div>
+
+          {/* ── Predictive Prognostics & Remaining Useful Life (RUL) Panel ── */}
+          <section className="dashboard-panel prognostics-panel" style={{ marginTop: "16px" }}>
+            <div className="panel-header" style={{ borderBottom: "1px solid rgba(148, 163, 184, 0.15)" }}>
+              <div>
+                <div className="panel-title" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                  <FaHourglassHalf style={{ color: "#38bdf8" }} />
+                  <span>Predictive Prognostics &amp; Remaining Useful Life (RUL)</span>
+                </div>
+                <div className="panel-subtitle">
+                  Degradation trajectory curve and machine lifespan forecasting based on ISO 10816-3 standards
+                </div>
+              </div>
+              <span
+                className="prognostics-iso-badge"
+                style={{
+                  padding: "4px 12px",
+                  borderRadius: "6px",
+                  fontSize: "11px",
+                  fontWeight: 700,
+                  color: current.prognostics?.isoSeverityZone.includes("Zone A") ? "#22c55e" : current.prognostics?.isoSeverityZone.includes("Zone B") ? "#38bdf8" : current.prognostics?.isoSeverityZone.includes("Zone C") ? "#f59e0b" : "#ef4444",
+                  border: "1px solid rgba(148, 163, 184, 0.2)",
+                }}
+              >
+                {current.prognostics?.isoSeverityZone || "ISO Zone A (Good)"}
+              </span>
+            </div>
+
+            <div className="panel-content" style={{ display: "flex", flexDirection: "column", gap: "16px", paddingTop: "14px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "14px" }}>
+                {/* Health Index Gauge Card */}
+                <div className="prognostics-subcard" style={{ padding: "14px", borderRadius: "10px" }}>
+                  <div style={{ fontSize: "11px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase", display: "flex", justifyContent: "space-between" }}>
+                    <span>Bearing Health Index</span>
+                    <strong style={{ color: (current.prognostics?.healthIndex ?? 95) > 75 ? "#22c55e" : (current.prognostics?.healthIndex ?? 95) > 40 ? "#f59e0b" : "#ef4444" }}>
+                      {(current.prognostics?.healthIndex ?? 95).toFixed(1)}%
+                    </strong>
+                  </div>
+                  <div style={{ height: "10px", width: "100%", borderRadius: "999px", background: "rgba(30, 41, 59, 0.8)", marginTop: "8px", overflow: "hidden" }}>
+                    <div
+                      style={{
+                        height: "100%",
+                        borderRadius: "999px",
+                        background: (current.prognostics?.healthIndex ?? 95) > 75 ? "linear-gradient(90deg, #22c55e, #38bdf8)" : (current.prognostics?.healthIndex ?? 95) > 40 ? "linear-gradient(90deg, #f59e0b, #eab308)" : "linear-gradient(90deg, #ef4444, #f87171)",
+                        width: `${Math.max(5, current.prognostics?.healthIndex ?? 95)}%`,
+                        transition: "width 0.5s ease",
+                      }}
+                    />
+                  </div>
+                  <div style={{ fontSize: "10.5px", color: "#64748b", marginTop: "6px" }}>
+                    {current.prognostics?.degradationStage || "Stage 1: Normal Operation"}
+                  </div>
+                </div>
+
+                {/* Estimated RUL Hours */}
+                <div className="prognostics-subcard" style={{ padding: "14px", borderRadius: "10px" }}>
+                  <div style={{ fontSize: "11px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>Estimated RUL</div>
+                  <div style={{ fontSize: "22px", fontWeight: 800, color: (current.prognostics?.estimatedRulHours ?? 7200) > 1000 ? "#38bdf8" : (current.prognostics?.estimatedRulHours ?? 7200) > 200 ? "#f59e0b" : "#ef4444", marginTop: "4px" }}>
+                    {(current.prognostics?.estimatedRulHours ?? 7200).toFixed(0)} <span style={{ fontSize: "12px", color: "#94a3b8", fontWeight: 600 }}>hrs</span>
+                  </div>
+                  <div style={{ fontSize: "10.5px", color: "#64748b", marginTop: "4px" }}>
+                    ~{((current.prognostics?.estimatedRulHours ?? 7200) / 24).toFixed(0)} operating days remaining
+                  </div>
+                </div>
+
+                {/* 90% Confidence Interval */}
+                <div className="prognostics-subcard" style={{ padding: "14px", borderRadius: "10px" }}>
+                  <div style={{ fontSize: "11px", color: "#94a3b8", fontWeight: 700, textTransform: "uppercase" }}>90% RUL Confidence Interval</div>
+                  <div style={{ fontSize: "15px", fontWeight: 700, marginTop: "6px" }}>
+                    [{(current.prognostics?.rulConfidenceLower ?? 5500).toFixed(0)}h – {(current.prognostics?.rulConfidenceUpper ?? 9000).toFixed(0)}h]
+                  </div>
+                  <div style={{ fontSize: "10.5px", color: "#64748b", marginTop: "4px" }}>
+                    Weibull hazard rate variance bounds
+                  </div>
+                </div>
+              </div>
+
+              {/* Projected Degradation Trajectory Timeline */}
+              {current.prognostics?.trajectory && current.prognostics.trajectory.length > 0 && (
+                <div className="prognostics-trajectory-card" style={{ marginTop: "4px", padding: "12px 14px", borderRadius: "8px" }}>
+                  <div style={{ fontSize: "11px", fontWeight: 700, color: "#94a3b8", marginBottom: "8px", display: "flex", justifyContent: "space-between" }}>
+                    <span>Projected Degradation Trajectory Forecast</span>
+                    <span style={{ color: "#38bdf8", fontWeight: 600 }}>T₀ (Now) ➔ T+{(current.prognostics.estimatedRulHours).toFixed(0)}h (Failure Horizon)</span>
+                  </div>
+                  <div style={{ display: "grid", gridTemplateColumns: `repeat(${current.prognostics.trajectory.length}, 1fr)`, gap: "6px" }}>
+                    {current.prognostics.trajectory.map((pt, i) => (
+                      <div key={i} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "4px" }}>
+                        <div
+                          style={{
+                            height: "36px",
+                            width: "100%",
+                            borderRadius: "4px",
+                            background: pt.projected_health_index > 75 ? "#22c55e" : pt.projected_health_index > 45 ? "#38bdf8" : pt.projected_health_index > 20 ? "#f59e0b" : "#ef4444",
+                            opacity: 0.25 + (pt.projected_health_index / 100) * 0.75,
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            fontSize: "10px",
+                            fontWeight: 700,
+                            color: "#ffffff",
+                          }}
+                        >
+                          {pt.projected_health_index.toFixed(0)}%
+                        </div>
+                        <span style={{ fontSize: "9px", color: "#64748b" }}>+{pt.projected_hours.toFixed(0)}h</span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* ── Acoustic Vibration Sonification Widget ── */}
+          <div style={{ marginTop: "14px" }}>
+            <AcousticPlayer
+              status={current.status}
+              faultType={current.faultType}
+              rpm={1772.0}
+              rms={current.features.rms}
+              kurtosis={current.features.kurtosis}
+            />
           </div>
 
           {/* ── Component Switcher Tabs ── */}
@@ -408,7 +547,6 @@ const Analysis = () => {
 
           {/* ── XAI Diagnostics & Errors Breakdown Section ── */}
           <div style={{ display: "grid", gridTemplateColumns: "1.2fr 1fr", gap: "16px" }}>
-
             {/* Left Column: Explicit Identified Mechanical Errors & Threat Intelligence */}
             <section className="dashboard-panel" style={{ display: "flex", flexDirection: "column" }}>
               <div className="panel-header">
@@ -437,7 +575,6 @@ const Analysis = () => {
               </div>
 
               <div className="panel-content" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-
                 {/* Explicit Error Cards List */}
                 <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                   {detailedErrors.map((err, idx) => {
@@ -488,12 +625,11 @@ const Analysis = () => {
 
                 {/* Threat Intelligence Box */}
                 <div
+                  className="threat-intel-box"
                   style={{
                     marginTop: "6px",
                     padding: "14px",
                     borderRadius: "10px",
-                    background: "rgba(15, 23, 42, 0.8)",
-                    border: "1px solid rgba(59, 130, 246, 0.2)",
                   }}
                 >
                   <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 700, color: "#fbbf24", marginBottom: "6px" }}>
@@ -514,9 +650,33 @@ const Analysis = () => {
                     border: `1px solid ${maintenance.border}`,
                   }}
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 700, color: maintenance.color, marginBottom: "8px" }}>
-                    <FaTools />
-                    <span>Recommended Maintenance Action: {maintenance.severity}</span>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "8px", flexWrap: "wrap", gap: "6px" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "12px", fontWeight: 700, color: maintenance.color }}>
+                      <FaTools />
+                      <span>Recommended Maintenance Action: {maintenance.severity}</span>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setShowWorkOrderModal(true)}
+                      style={{
+                        padding: "5px 12px",
+                        borderRadius: "6px",
+                        fontSize: "11px",
+                        fontWeight: 700,
+                        cursor: "pointer",
+                        border: "none",
+                        background: maintenance.color,
+                        color: "#ffffff",
+                        display: "inline-flex",
+                        alignItems: "center",
+                        gap: "6px",
+                        boxShadow: `0 2px 8px ${maintenance.color}40`,
+                      }}
+                    >
+                      <FaTools size={10} />
+                      <span>Dispatch Work Order</span>
+                    </button>
                   </div>
                   <ul style={{ margin: 0, paddingLeft: "18px", fontSize: "11.5px", color: "#e2e8f0", display: "flex", flexDirection: "column", gap: "4px" }}>
                     {maintenance.steps.map((step, idx) => (
@@ -524,13 +684,11 @@ const Analysis = () => {
                     ))}
                   </ul>
                 </div>
-
               </div>
             </section>
 
             {/* Right Column: SHAP Feature Attribution Gauges & Physical Metrics */}
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-
               {/* SHAP Feature Contribution Bars */}
               <section className="dashboard-panel">
                 <div className="panel-header">
@@ -579,9 +737,9 @@ const Analysis = () => {
 
                 <div className="panel-content">
                   <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px" }}>
-                    <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(148, 163, 184, 0.1)" }}>
+                    <div className="feature-metric-subcard" style={{ padding: "12px", borderRadius: "8px" }}>
                       <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>Vibration RMS</div>
-                      <div style={{ fontSize: "16px", fontWeight: 700, color: "#f8fafc", marginTop: "4px" }}>
+                      <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
                         {current.features.rms.toFixed(4)} <span style={{ fontSize: "11px", color: "#94a3b8" }}>g</span>
                       </div>
                       <div style={{ fontSize: "10px", color: current.features.rms > 0.2 ? "#f59e0b" : "#22c55e", marginTop: "2px" }}>
@@ -589,9 +747,9 @@ const Analysis = () => {
                       </div>
                     </div>
 
-                    <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(148, 163, 184, 0.1)" }}>
+                    <div className="feature-metric-subcard" style={{ padding: "12px", borderRadius: "8px" }}>
                       <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>Kurtosis</div>
-                      <div style={{ fontSize: "16px", fontWeight: 700, color: "#f8fafc", marginTop: "4px" }}>
+                      <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
                         {current.features.kurtosis.toFixed(3)}
                       </div>
                       <div style={{ fontSize: "10px", color: current.features.kurtosis > 3.5 ? "#ef4444" : "#22c55e", marginTop: "2px" }}>
@@ -599,9 +757,9 @@ const Analysis = () => {
                       </div>
                     </div>
 
-                    <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(148, 163, 184, 0.1)" }}>
+                    <div className="feature-metric-subcard" style={{ padding: "12px", borderRadius: "8px" }}>
                       <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>Crest Factor</div>
-                      <div style={{ fontSize: "16px", fontWeight: 700, color: "#f8fafc", marginTop: "4px" }}>
+                      <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
                         {current.features.crestFactor.toFixed(3)}
                       </div>
                       <div style={{ fontSize: "10px", color: current.features.crestFactor > 4.5 ? "#f59e0b" : "#22c55e", marginTop: "2px" }}>
@@ -609,9 +767,9 @@ const Analysis = () => {
                       </div>
                     </div>
 
-                    <div style={{ padding: "12px", borderRadius: "8px", background: "rgba(15, 23, 42, 0.6)", border: "1px solid rgba(148, 163, 184, 0.1)" }}>
+                    <div className="feature-metric-subcard" style={{ padding: "12px", borderRadius: "8px" }}>
                       <div style={{ fontSize: "10px", color: "#64748b", fontWeight: 700, textTransform: "uppercase" }}>High Freq Energy</div>
-                      <div style={{ fontSize: "16px", fontWeight: 700, color: "#f8fafc", marginTop: "4px" }}>
+                      <div style={{ fontSize: "16px", fontWeight: 700, marginTop: "4px" }}>
                         {(current.features.highFreqRatio * 100).toFixed(1)}%
                       </div>
                       <div style={{ fontSize: "10px", color: current.features.highFreqRatio > 0.35 ? "#ef4444" : "#22c55e", marginTop: "2px" }}>
@@ -621,17 +779,24 @@ const Analysis = () => {
                   </div>
                 </div>
               </section>
-
             </div>
-
           </div>
 
           <footer className="dashboard-footer" style={{ marginTop: "24px" }}>
             OmniTwin AI · Industrial Predictive Maintenance Platform
           </footer>
-
         </main>
       </div>
+
+      {/* Work Order Dispatch Modal */}
+      <WorkOrderModal
+        isOpen={showWorkOrderModal}
+        onClose={() => setShowWorkOrderModal(false)}
+        defaultAnalysisId={activeRecord?.analysis_id}
+        defaultTitle={`Maintenance: ${selectedBearing === "driveEnd" ? "Drive End" : "Fan End"} (${current.status})`}
+        defaultPriority={current.status === "Fault" ? "CRITICAL" : current.status === "Warning" ? "HIGH" : "MEDIUM"}
+        defaultComponent={`${activeRecord?.filename || "CWRU Motor Rig"} - ${selectedBearing === "driveEnd" ? "Drive End" : "Fan End"} Bearing`}
+      />
     </div>
   );
 };

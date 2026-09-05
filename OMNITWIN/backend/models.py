@@ -98,6 +98,15 @@ class BearingFeatureModel(Base):
     high_freq_ratio = Column(Float, default=0.0)
     spectral_centroid_hz = Column(Float, default=0.0)
 
+    # Prognostics & Remaining Useful Life (RUL)
+    health_index = Column(Float, default=100.0)
+    estimated_rul_hours = Column(Float, default=8760.0)
+    rul_confidence_lower = Column(Float, default=7000.0)
+    rul_confidence_upper = Column(Float, default=10000.0)
+    degradation_stage = Column(String(50), default="Normal Operation")
+    iso_severity_zone = Column(String(20), default="Zone A (Good)")
+    trajectory_json = Column(Text, nullable=True)
+
     # SHAP Explainability stored as JSON text
     shap_values_json = Column(Text, nullable=True)
 
@@ -114,3 +123,22 @@ class ReportRecordModel(Base):
     generated_at = Column(DateTime, default=datetime.utcnow)
 
     analysis = relationship("AnalysisRecordModel", back_populates="reports")
+
+
+class WorkOrderModel(Base):
+    __tablename__ = "work_orders"
+
+    id = Column(Integer, primary_key=True, index=True, autoincrement=True)
+    work_order_id = Column(String(64), unique=True, index=True, nullable=False)
+    analysis_id = Column(String(64), nullable=True, index=True)
+    title = Column(String(255), nullable=False)
+    description = Column(Text, nullable=True)
+    priority = Column(String(50), default="MEDIUM")  # "CRITICAL", "HIGH", "MEDIUM", "ROUTINE"
+    status = Column(String(50), default="OPEN")        # "OPEN", "IN_PROGRESS", "COMPLETED", "CANCELLED"
+    assigned_technician = Column(String(100), default="Plant Maintenance Team")
+    recommended_parts = Column(Text, nullable=True)
+    target_component = Column(String(100), default="Rotary Motor Bearings")
+    due_date = Column(String(50), nullable=True)
+    created_at = Column(DateTime, default=datetime.utcnow)
+    updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
+

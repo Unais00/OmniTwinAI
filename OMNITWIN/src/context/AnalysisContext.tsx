@@ -1,5 +1,20 @@
 import React, { createContext, useContext, useState, useEffect } from "react";
 
+export type PrognosticsData = {
+  healthIndex: number;
+  estimatedRulHours: number;
+  rulConfidenceLower: number;
+  rulConfidenceUpper: number;
+  degradationStage: string;
+  isoSeverityZone: string;
+  trajectory?: Array<{
+    step_index: number;
+    projected_hours: number;
+    projected_health_index: number;
+    zone: string;
+  }>;
+};
+
 export type BearingAnalysis = {
   status: "Healthy" | "Warning" | "Fault";
   confidence: number;
@@ -7,6 +22,7 @@ export type BearingAnalysis = {
   anomalyScore: number;
   anomalyPercentage: number;
   threatExplanation: string;
+  prognostics?: PrognosticsData;
   features: {
     rms: number;
     kurtosis: number;

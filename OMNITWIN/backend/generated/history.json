@@ -1,5 +1,2260 @@
 [
   {
+    "analysis_id": "135f8b97cbbd4f2b97b6283f435c22d6",
+    "dataset_id": "dd7ff33ad39d433ab36ad01f3157237b",
+    "filename": "98.mat",
+    "timestamp": "2026-09-02 15:24:52",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1426,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0663 g) and Kurtosis (-0.11) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.3,
+          "estimatedRulHours": 7123.3,
+          "rulConfidenceLower": 6054.8,
+          "rulConfidenceUpper": 8904.2,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.3,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 791.5,
+              "projected_health_index": 76.6,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1583.0,
+              "projected_health_index": 69.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2374.4,
+              "projected_health_index": 61.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3165.9,
+              "projected_health_index": 53.0,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3957.4,
+              "projected_health_index": 43.4,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4748.9,
+              "projected_health_index": 33.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5540.4,
+              "projected_health_index": 22.7,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6331.9,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7123.3,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0663,
+          "kurtosis": -0.108,
+          "crestFactor": 3.097,
+          "highFreqRatio": 0.459,
+          "variance": 0.00424,
+          "spectralCentroidHz": 1044.7
+        },
+        "shapValues": {
+          "Skewness": 21.57,
+          "RMS": 18.57,
+          "Variance": 11.7,
+          "ShapeFactor": 10.69,
+          "PeakToPeak": 10.33,
+          "SpectralCentroid": 8.52,
+          "ImpulseFactor": 8.02,
+          "CrestFactor": 7.11,
+          "Kurtosis": 2.48,
+          "HighFreqEnergyRatio": 1.02
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 98.7,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1362,
+        "anomalyPercentage": 0.6,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0747 g) and Kurtosis (-0.16) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 80.2,
+          "estimatedRulHours": 7021.2,
+          "rulConfidenceLower": 5968.0,
+          "rulConfidenceUpper": 8776.5,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 80.2,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 780.1,
+              "projected_health_index": 75.5,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1560.3,
+              "projected_health_index": 68.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2340.4,
+              "projected_health_index": 60.9,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3120.5,
+              "projected_health_index": 52.2,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3900.7,
+              "projected_health_index": 42.8,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4680.8,
+              "projected_health_index": 32.8,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5460.9,
+              "projected_health_index": 22.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6241.0,
+              "projected_health_index": 11.4,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7021.2,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0747,
+          "kurtosis": -0.155,
+          "crestFactor": 3.231,
+          "highFreqRatio": 0.473,
+          "variance": 0.00453,
+          "spectralCentroidHz": 1074.3
+        },
+        "shapValues": {
+          "Skewness": 26.44,
+          "ShapeFactor": 15.74,
+          "HighFreqEnergyRatio": 11.72,
+          "RMS": 10.6,
+          "SpectralCentroid": 10.29,
+          "PeakToPeak": 6.49,
+          "ImpulseFactor": 6.38,
+          "CrestFactor": 4.55,
+          "Variance": 4.27,
+          "Kurtosis": 3.54
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_135f8b97cbbd4f2b97b6283f435c22d6.pdf"
+  },
+  {
+    "analysis_id": "1557aa3279a046d3a4324d6ab8300bb1",
+    "dataset_id": "2dec056d277948e9abbc98d30e2e3d98",
+    "filename": "99.mat",
+    "timestamp": "2026-09-02 15:23:03",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1425,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0643 g) and Kurtosis (-0.10) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.3,
+          "estimatedRulHours": 7124.4,
+          "rulConfidenceLower": 6055.8,
+          "rulConfidenceUpper": 8905.5,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.3,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 791.6,
+              "projected_health_index": 76.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1583.2,
+              "projected_health_index": 69.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2374.8,
+              "projected_health_index": 61.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3166.4,
+              "projected_health_index": 53.0,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3958.0,
+              "projected_health_index": 43.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4749.6,
+              "projected_health_index": 33.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5541.2,
+              "projected_health_index": 22.7,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6332.8,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7124.4,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0643,
+          "kurtosis": -0.103,
+          "crestFactor": 3.149,
+          "highFreqRatio": 0.457,
+          "variance": 0.00398,
+          "spectralCentroidHz": 1055.3
+        },
+        "shapValues": {
+          "RMS": 24.05,
+          "Skewness": 19.84,
+          "Variance": 18.14,
+          "PeakToPeak": 12.89,
+          "ShapeFactor": 10.87,
+          "ImpulseFactor": 4.07,
+          "Kurtosis": 2.88,
+          "CrestFactor": 2.8,
+          "SpectralCentroid": 2.41,
+          "HighFreqEnergyRatio": 2.03
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1372,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0724 g) and Kurtosis (-0.16) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 80.9,
+          "estimatedRulHours": 7082.9,
+          "rulConfidenceLower": 6020.4,
+          "rulConfidenceUpper": 8853.6,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 80.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 787.0,
+              "projected_health_index": 76.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1574.0,
+              "projected_health_index": 69.4,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2361.0,
+              "projected_health_index": 61.5,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3147.9,
+              "projected_health_index": 52.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3934.9,
+              "projected_health_index": 43.2,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4721.9,
+              "projected_health_index": 33.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5508.9,
+              "projected_health_index": 22.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6295.9,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7082.9,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0724,
+          "kurtosis": -0.162,
+          "crestFactor": 3.244,
+          "highFreqRatio": 0.467,
+          "variance": 0.00423,
+          "spectralCentroidHz": 1083.0
+        },
+        "shapValues": {
+          "Skewness": 23.55,
+          "SpectralCentroid": 14.74,
+          "ShapeFactor": 13.38,
+          "Variance": 13.32,
+          "PeakToPeak": 12.23,
+          "ImpulseFactor": 6.67,
+          "HighFreqEnergyRatio": 5.42,
+          "CrestFactor": 5.23,
+          "Kurtosis": 4.02,
+          "RMS": 1.44
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_1557aa3279a046d3a4324d6ab8300bb1.pdf"
+  },
+  {
+    "analysis_id": "95dd1fdb1bbf42418743312660cc2623",
+    "dataset_id": "479f4c1367234eec8586c02dad2916e6",
+    "filename": "105.mat",
+    "timestamp": "2026-09-02 15:01:53",
+    "bearings": {
+      "driveEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.1646,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.165). Significant deviation from normal baseline dominated by 'Variance' (37.1% contribution) and high Crest Factor (4.84). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone C (Alert)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2914,
+          "kurtosis": 2.392,
+          "crestFactor": 4.836,
+          "highFreqRatio": 0.895,
+          "variance": 0.08478,
+          "spectralCentroidHz": 2638.1
+        },
+        "shapValues": {
+          "Variance": 37.1,
+          "PeakToPeak": 17.92,
+          "SpectralCentroid": 14.61,
+          "RMS": 11.59,
+          "HighFreqEnergyRatio": 5.28,
+          "Kurtosis": 4.63,
+          "ShapeFactor": 3.56,
+          "ImpulseFactor": 2.71,
+          "CrestFactor": 2.17,
+          "Skewness": 0.43
+        }
+      },
+      "fanEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.0878,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.088). Significant deviation from normal baseline dominated by 'Variance' (38.54% contribution) and high Crest Factor (3.77). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone B (Acceptable)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2456,
+          "kurtosis": 0.322,
+          "crestFactor": 3.772,
+          "highFreqRatio": 0.841,
+          "variance": 0.05924,
+          "spectralCentroidHz": 2391.2
+        },
+        "shapValues": {
+          "Variance": 38.54,
+          "SpectralCentroid": 18.8,
+          "PeakToPeak": 16.85,
+          "RMS": 13.98,
+          "HighFreqEnergyRatio": 7.05,
+          "Kurtosis": 1.27,
+          "CrestFactor": 1.17,
+          "ImpulseFactor": 1.17,
+          "Skewness": 0.66,
+          "ShapeFactor": 0.52
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_95dd1fdb1bbf42418743312660cc2623.pdf"
+  },
+  {
+    "analysis_id": "4ff6e6b4521848328cc5330d3a305968",
+    "dataset_id": "e5263c4647bd4b348754a0c237886696",
+    "filename": "105.mat",
+    "timestamp": "2026-09-02 14:52:55",
+    "bearings": {
+      "driveEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.1646,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.165). Significant deviation from normal baseline dominated by 'Variance' (37.1% contribution) and high Crest Factor (4.84). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone C (Alert)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2914,
+          "kurtosis": 2.392,
+          "crestFactor": 4.836,
+          "highFreqRatio": 0.895,
+          "variance": 0.08478,
+          "spectralCentroidHz": 2638.1
+        },
+        "shapValues": {
+          "Variance": 37.1,
+          "PeakToPeak": 17.92,
+          "SpectralCentroid": 14.61,
+          "RMS": 11.59,
+          "HighFreqEnergyRatio": 5.28,
+          "Kurtosis": 4.63,
+          "ShapeFactor": 3.56,
+          "ImpulseFactor": 2.71,
+          "CrestFactor": 2.17,
+          "Skewness": 0.43
+        }
+      },
+      "fanEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.0878,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.088). Significant deviation from normal baseline dominated by 'Variance' (38.54% contribution) and high Crest Factor (3.77). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone B (Acceptable)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2456,
+          "kurtosis": 0.322,
+          "crestFactor": 3.772,
+          "highFreqRatio": 0.841,
+          "variance": 0.05924,
+          "spectralCentroidHz": 2391.2
+        },
+        "shapValues": {
+          "Variance": 38.54,
+          "SpectralCentroid": 18.8,
+          "PeakToPeak": 16.85,
+          "RMS": 13.98,
+          "HighFreqEnergyRatio": 7.05,
+          "Kurtosis": 1.27,
+          "CrestFactor": 1.17,
+          "ImpulseFactor": 1.17,
+          "Skewness": 0.66,
+          "ShapeFactor": 0.52
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_4ff6e6b4521848328cc5330d3a305968.pdf"
+  },
+  {
+    "analysis_id": "6b00b0cebc9b47969cb4b82b63db3325",
+    "dataset_id": "f1ac8f813217472485813821cc1296e0",
+    "filename": "99.mat",
+    "timestamp": "2026-09-02 14:50:23",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1425,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0643 g) and Kurtosis (-0.10) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.3,
+          "estimatedRulHours": 7124.4,
+          "rulConfidenceLower": 6055.8,
+          "rulConfidenceUpper": 8905.5,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.3,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 791.6,
+              "projected_health_index": 76.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1583.2,
+              "projected_health_index": 69.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2374.8,
+              "projected_health_index": 61.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3166.4,
+              "projected_health_index": 53.0,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3958.0,
+              "projected_health_index": 43.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4749.6,
+              "projected_health_index": 33.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5541.2,
+              "projected_health_index": 22.7,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6332.8,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7124.4,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0643,
+          "kurtosis": -0.103,
+          "crestFactor": 3.149,
+          "highFreqRatio": 0.457,
+          "variance": 0.00398,
+          "spectralCentroidHz": 1055.3
+        },
+        "shapValues": {
+          "RMS": 24.05,
+          "Skewness": 19.84,
+          "Variance": 18.14,
+          "PeakToPeak": 12.89,
+          "ShapeFactor": 10.87,
+          "ImpulseFactor": 4.07,
+          "Kurtosis": 2.88,
+          "CrestFactor": 2.8,
+          "SpectralCentroid": 2.41,
+          "HighFreqEnergyRatio": 2.03
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1372,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0724 g) and Kurtosis (-0.16) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 80.9,
+          "estimatedRulHours": 7082.9,
+          "rulConfidenceLower": 6020.4,
+          "rulConfidenceUpper": 8853.6,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 80.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 787.0,
+              "projected_health_index": 76.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1574.0,
+              "projected_health_index": 69.4,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2361.0,
+              "projected_health_index": 61.5,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3147.9,
+              "projected_health_index": 52.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3934.9,
+              "projected_health_index": 43.2,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4721.9,
+              "projected_health_index": 33.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5508.9,
+              "projected_health_index": 22.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6295.9,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7082.9,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0724,
+          "kurtosis": -0.162,
+          "crestFactor": 3.244,
+          "highFreqRatio": 0.467,
+          "variance": 0.00423,
+          "spectralCentroidHz": 1083.0
+        },
+        "shapValues": {
+          "Skewness": 23.55,
+          "SpectralCentroid": 14.74,
+          "ShapeFactor": 13.38,
+          "Variance": 13.32,
+          "PeakToPeak": 12.23,
+          "ImpulseFactor": 6.67,
+          "HighFreqEnergyRatio": 5.42,
+          "CrestFactor": 5.23,
+          "Kurtosis": 4.02,
+          "RMS": 1.44
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_6b00b0cebc9b47969cb4b82b63db3325.pdf"
+  },
+  {
+    "analysis_id": "de54156b4484484d894e1072b8403c07",
+    "dataset_id": "079947286da94c7aadb9ae3dd4bf08a2",
+    "filename": "105.mat",
+    "timestamp": "2026-09-02 10:49:19",
+    "bearings": {
+      "driveEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.1646,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.165). Significant deviation from normal baseline dominated by 'Variance' (37.1% contribution) and high Crest Factor (4.84). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone C (Alert)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2914,
+          "kurtosis": 2.392,
+          "crestFactor": 4.836,
+          "highFreqRatio": 0.895,
+          "variance": 0.08478,
+          "spectralCentroidHz": 2638.1
+        },
+        "shapValues": {
+          "Variance": 37.1,
+          "PeakToPeak": 17.92,
+          "SpectralCentroid": 14.61,
+          "RMS": 11.59,
+          "HighFreqEnergyRatio": 5.28,
+          "Kurtosis": 4.63,
+          "ShapeFactor": 3.56,
+          "ImpulseFactor": 2.71,
+          "CrestFactor": 2.17,
+          "Skewness": 0.43
+        }
+      },
+      "fanEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.0878,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.088). Significant deviation from normal baseline dominated by 'Variance' (38.54% contribution) and high Crest Factor (3.77). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone B (Acceptable)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2456,
+          "kurtosis": 0.322,
+          "crestFactor": 3.772,
+          "highFreqRatio": 0.841,
+          "variance": 0.05924,
+          "spectralCentroidHz": 2391.2
+        },
+        "shapValues": {
+          "Variance": 38.54,
+          "SpectralCentroid": 18.8,
+          "PeakToPeak": 16.85,
+          "RMS": 13.98,
+          "HighFreqEnergyRatio": 7.05,
+          "Kurtosis": 1.27,
+          "CrestFactor": 1.17,
+          "ImpulseFactor": 1.17,
+          "Skewness": 0.66,
+          "ShapeFactor": 0.52
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_de54156b4484484d894e1072b8403c07.pdf"
+  },
+  {
+    "analysis_id": "849707896c8b46a682d3dd2f1d8bd278",
+    "dataset_id": "bf9e78f6ae584cdab10ae5d6c2a23412",
+    "filename": "99.mat",
+    "timestamp": "2026-09-02 10:47:02",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1425,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0643 g) and Kurtosis (-0.10) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.3,
+          "estimatedRulHours": 7124.4,
+          "rulConfidenceLower": 6055.8,
+          "rulConfidenceUpper": 8905.5,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.3,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 791.6,
+              "projected_health_index": 76.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1583.2,
+              "projected_health_index": 69.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2374.8,
+              "projected_health_index": 61.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3166.4,
+              "projected_health_index": 53.0,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3958.0,
+              "projected_health_index": 43.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4749.6,
+              "projected_health_index": 33.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5541.2,
+              "projected_health_index": 22.7,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6332.8,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7124.4,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0643,
+          "kurtosis": -0.103,
+          "crestFactor": 3.149,
+          "highFreqRatio": 0.457,
+          "variance": 0.00398,
+          "spectralCentroidHz": 1055.3
+        },
+        "shapValues": {
+          "RMS": 24.05,
+          "Skewness": 19.84,
+          "Variance": 18.14,
+          "PeakToPeak": 12.89,
+          "ShapeFactor": 10.87,
+          "ImpulseFactor": 4.07,
+          "Kurtosis": 2.88,
+          "CrestFactor": 2.8,
+          "SpectralCentroid": 2.41,
+          "HighFreqEnergyRatio": 2.03
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1372,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0724 g) and Kurtosis (-0.16) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 80.9,
+          "estimatedRulHours": 7082.9,
+          "rulConfidenceLower": 6020.4,
+          "rulConfidenceUpper": 8853.6,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 80.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 787.0,
+              "projected_health_index": 76.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1574.0,
+              "projected_health_index": 69.4,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2361.0,
+              "projected_health_index": 61.5,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3147.9,
+              "projected_health_index": 52.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3934.9,
+              "projected_health_index": 43.2,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4721.9,
+              "projected_health_index": 33.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5508.9,
+              "projected_health_index": 22.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6295.9,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7082.9,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0724,
+          "kurtosis": -0.162,
+          "crestFactor": 3.244,
+          "highFreqRatio": 0.467,
+          "variance": 0.00423,
+          "spectralCentroidHz": 1083.0
+        },
+        "shapValues": {
+          "Skewness": 23.55,
+          "SpectralCentroid": 14.74,
+          "ShapeFactor": 13.38,
+          "Variance": 13.32,
+          "PeakToPeak": 12.23,
+          "ImpulseFactor": 6.67,
+          "HighFreqEnergyRatio": 5.42,
+          "CrestFactor": 5.23,
+          "Kurtosis": 4.02,
+          "RMS": 1.44
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_849707896c8b46a682d3dd2f1d8bd278.pdf"
+  },
+  {
+    "analysis_id": "700644d378bf4bcc87dfb946bb4b8cda",
+    "dataset_id": "71c136adced94ecab09abe7bcfc29a1a",
+    "filename": "105.mat",
+    "timestamp": "2026-09-02 09:05:48",
+    "bearings": {
+      "driveEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.1646,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.165). Significant deviation from normal baseline dominated by 'Variance' (37.1% contribution) and high Crest Factor (4.84). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone C (Alert)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2914,
+          "kurtosis": 2.392,
+          "crestFactor": 4.836,
+          "highFreqRatio": 0.895,
+          "variance": 0.08478,
+          "spectralCentroidHz": 2638.1
+        },
+        "shapValues": {
+          "Variance": 37.1,
+          "PeakToPeak": 17.92,
+          "SpectralCentroid": 14.61,
+          "RMS": 11.59,
+          "HighFreqEnergyRatio": 5.28,
+          "Kurtosis": 4.63,
+          "ShapeFactor": 3.56,
+          "ImpulseFactor": 2.71,
+          "CrestFactor": 2.17,
+          "Skewness": 0.43
+        }
+      },
+      "fanEnd": {
+        "status": "Fault",
+        "confidence": 98.8,
+        "faultType": "Ball Element Defect / Mechanical Looseness",
+        "anomalyScore": -0.0878,
+        "anomalyPercentage": 100.0,
+        "threatExplanation": "Critical anomaly confirmed across 100.0% of time windows (anomaly score: -0.088). Significant deviation from normal baseline dominated by 'Variance' (38.54% contribution) and high Crest Factor (3.77). Characteristic harmonic spikes indicate Ball Element Defect / Mechanical Looseness requiring prompt maintenance intervention.",
+        "prognostics": {
+          "healthIndex": 3.0,
+          "estimatedRulHours": 12.0,
+          "rulConfidenceLower": 7.2,
+          "rulConfidenceUpper": 17.4,
+          "degradationStage": "Stage 3: Accelerated Defect Spalling",
+          "isoSeverityZone": "Zone B (Acceptable)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 3.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 1.3,
+              "projected_health_index": 2.9,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 2.7,
+              "projected_health_index": 2.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 4.0,
+              "projected_health_index": 2.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 5.3,
+              "projected_health_index": 2.3,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 6.7,
+              "projected_health_index": 2.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 8.0,
+              "projected_health_index": 1.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 9.3,
+              "projected_health_index": 1.1,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 10.7,
+              "projected_health_index": 0.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 12.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.2456,
+          "kurtosis": 0.322,
+          "crestFactor": 3.772,
+          "highFreqRatio": 0.841,
+          "variance": 0.05924,
+          "spectralCentroidHz": 2391.2
+        },
+        "shapValues": {
+          "Variance": 38.54,
+          "SpectralCentroid": 18.8,
+          "PeakToPeak": 16.85,
+          "RMS": 13.98,
+          "HighFreqEnergyRatio": 7.05,
+          "Kurtosis": 1.27,
+          "CrestFactor": 1.17,
+          "ImpulseFactor": 1.17,
+          "Skewness": 0.66,
+          "ShapeFactor": 0.52
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_700644d378bf4bcc87dfb946bb4b8cda.pdf"
+  },
+  {
+    "analysis_id": "cec0ab5a410f47c5911181c99c12f309",
+    "dataset_id": "3040102e6d7948d7a7a5e6550cab0030",
+    "filename": "100.mat",
+    "timestamp": "2026-09-02 09:01:27",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1504,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0658 g) and Kurtosis (-0.07) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.9,
+          "estimatedRulHours": 7171.0,
+          "rulConfidenceLower": 6095.3,
+          "rulConfidenceUpper": 8963.7,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 796.8,
+              "projected_health_index": 77.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1593.6,
+              "projected_health_index": 70.3,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2390.3,
+              "projected_health_index": 62.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3187.1,
+              "projected_health_index": 53.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3983.9,
+              "projected_health_index": 43.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4780.7,
+              "projected_health_index": 33.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5577.4,
+              "projected_health_index": 22.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6374.2,
+              "projected_health_index": 11.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7171.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0658,
+          "kurtosis": -0.068,
+          "crestFactor": 3.194,
+          "highFreqRatio": 0.445,
+          "variance": 0.00418,
+          "spectralCentroidHz": 1044.9
+        },
+        "shapValues": {
+          "RMS": 23.34,
+          "Skewness": 17.71,
+          "Variance": 15.51,
+          "HighFreqEnergyRatio": 12.89,
+          "SpectralCentroid": 9.76,
+          "Kurtosis": 8.17,
+          "PeakToPeak": 6.24,
+          "ShapeFactor": 5.55,
+          "CrestFactor": 0.8,
+          "ImpulseFactor": 0.04
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 97.0,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1087,
+        "anomalyPercentage": 4.0,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0816 g) and Kurtosis (-0.05) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 78.8,
+          "estimatedRulHours": 6905.6,
+          "rulConfidenceLower": 5869.7,
+          "rulConfidenceUpper": 8632.0,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 78.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 767.3,
+              "projected_health_index": 74.3,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1534.6,
+              "projected_health_index": 67.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2301.9,
+              "projected_health_index": 59.9,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3069.1,
+              "projected_health_index": 51.4,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3836.4,
+              "projected_health_index": 42.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4603.7,
+              "projected_health_index": 32.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5371.0,
+              "projected_health_index": 22.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6138.3,
+              "projected_health_index": 11.2,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 6905.6,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0816,
+          "kurtosis": -0.052,
+          "crestFactor": 3.252,
+          "highFreqRatio": 0.424,
+          "variance": 0.00566,
+          "spectralCentroidHz": 1060.0
+        },
+        "shapValues": {
+          "RMS": 20.96,
+          "PeakToPeak": 20.09,
+          "Variance": 19.34,
+          "HighFreqEnergyRatio": 18.07,
+          "Kurtosis": 5.96,
+          "ShapeFactor": 4.46,
+          "ImpulseFactor": 3.9,
+          "CrestFactor": 3.6,
+          "Skewness": 3.55,
+          "SpectralCentroid": 0.07
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_cec0ab5a410f47c5911181c99c12f309.pdf"
+  },
+  {
+    "analysis_id": "b11c9b85800f47b1a8c4bc0bb5a8b7b3",
+    "dataset_id": "3886b97cbc5c460493801c6212ad0b2b",
+    "filename": "100.mat",
+    "timestamp": "2026-09-01 22:53:06",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1504,
+        "anomalyPercentage": 0.7,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0658 g) and Kurtosis (-0.07) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.9,
+          "estimatedRulHours": 7171.0,
+          "rulConfidenceLower": 6095.3,
+          "rulConfidenceUpper": 8963.7,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 796.8,
+              "projected_health_index": 77.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1593.6,
+              "projected_health_index": 70.3,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2390.3,
+              "projected_health_index": 62.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3187.1,
+              "projected_health_index": 53.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3983.9,
+              "projected_health_index": 43.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4780.7,
+              "projected_health_index": 33.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5577.4,
+              "projected_health_index": 22.8,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6374.2,
+              "projected_health_index": 11.6,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7171.0,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0658,
+          "kurtosis": -0.068,
+          "crestFactor": 3.194,
+          "highFreqRatio": 0.445,
+          "variance": 0.00418,
+          "spectralCentroidHz": 1044.9
+        },
+        "shapValues": {
+          "RMS": 23.34,
+          "Skewness": 17.71,
+          "Variance": 15.51,
+          "HighFreqEnergyRatio": 12.89,
+          "SpectralCentroid": 9.76,
+          "Kurtosis": 8.17,
+          "PeakToPeak": 6.24,
+          "ShapeFactor": 5.55,
+          "CrestFactor": 0.8,
+          "ImpulseFactor": 0.04
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 97.0,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1087,
+        "anomalyPercentage": 4.0,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0816 g) and Kurtosis (-0.05) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 78.8,
+          "estimatedRulHours": 6905.6,
+          "rulConfidenceLower": 5869.7,
+          "rulConfidenceUpper": 8632.0,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 78.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 767.3,
+              "projected_health_index": 74.3,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1534.6,
+              "projected_health_index": 67.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2301.9,
+              "projected_health_index": 59.9,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3069.1,
+              "projected_health_index": 51.4,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3836.4,
+              "projected_health_index": 42.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4603.7,
+              "projected_health_index": 32.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5371.0,
+              "projected_health_index": 22.0,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6138.3,
+              "projected_health_index": 11.2,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 6905.6,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0816,
+          "kurtosis": -0.052,
+          "crestFactor": 3.252,
+          "highFreqRatio": 0.424,
+          "variance": 0.00566,
+          "spectralCentroidHz": 1060.0
+        },
+        "shapValues": {
+          "RMS": 20.96,
+          "PeakToPeak": 20.09,
+          "Variance": 19.34,
+          "HighFreqEnergyRatio": 18.07,
+          "Kurtosis": 5.96,
+          "ShapeFactor": 4.46,
+          "ImpulseFactor": 3.9,
+          "CrestFactor": 3.6,
+          "Skewness": 3.55,
+          "SpectralCentroid": 0.07
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_b11c9b85800f47b1a8c4bc0bb5a8b7b3.pdf"
+  },
+  {
+    "analysis_id": "60d95836df91461494c70ca7d231aeb1",
+    "dataset_id": "1c506c46f1fd48bea9732833ebf4e8a9",
+    "filename": "99.mat",
+    "timestamp": "2026-09-01 22:42:23",
+    "bearings": {
+      "driveEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1425,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0643 g) and Kurtosis (-0.10) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 81.3,
+          "estimatedRulHours": 7124.4,
+          "rulConfidenceLower": 6055.8,
+          "rulConfidenceUpper": 8905.5,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 81.3,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 791.6,
+              "projected_health_index": 76.7,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1583.2,
+              "projected_health_index": 69.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2374.8,
+              "projected_health_index": 61.8,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3166.4,
+              "projected_health_index": 53.0,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3958.0,
+              "projected_health_index": 43.5,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4749.6,
+              "projected_health_index": 33.3,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5541.2,
+              "projected_health_index": 22.7,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6332.8,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7124.4,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0643,
+          "kurtosis": -0.103,
+          "crestFactor": 3.149,
+          "highFreqRatio": 0.457,
+          "variance": 0.00398,
+          "spectralCentroidHz": 1055.3
+        },
+        "shapValues": {
+          "RMS": 24.05,
+          "Skewness": 19.84,
+          "Variance": 18.14,
+          "PeakToPeak": 12.89,
+          "ShapeFactor": 10.87,
+          "ImpulseFactor": 4.07,
+          "Kurtosis": 2.88,
+          "CrestFactor": 2.8,
+          "SpectralCentroid": 2.41,
+          "HighFreqEnergyRatio": 2.03
+        }
+      },
+      "fanEnd": {
+        "status": "Healthy",
+        "confidence": 98.6,
+        "faultType": "No fault detected (Matches Learned Normal Baseline)",
+        "anomalyScore": 0.1372,
+        "anomalyPercentage": 0.8,
+        "threatExplanation": "Vibration levels closely match the learned Normal Baseline from CWRU/Normal. Mean RMS (0.0724 g) and Kurtosis (-0.16) confirm smooth healthy rotational operation.",
+        "prognostics": {
+          "healthIndex": 80.9,
+          "estimatedRulHours": 7082.9,
+          "rulConfidenceLower": 6020.4,
+          "rulConfidenceUpper": 8853.6,
+          "degradationStage": "Stage 1: Normal Operation",
+          "isoSeverityZone": "Zone A (Good)",
+          "trajectory": [
+            {
+              "step_index": 0,
+              "projected_hours": 0.0,
+              "projected_health_index": 80.9,
+              "zone": "Zone A"
+            },
+            {
+              "step_index": 1,
+              "projected_hours": 787.0,
+              "projected_health_index": 76.2,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 2,
+              "projected_hours": 1574.0,
+              "projected_health_index": 69.4,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 3,
+              "projected_hours": 2361.0,
+              "projected_health_index": 61.5,
+              "zone": "Zone B"
+            },
+            {
+              "step_index": 4,
+              "projected_hours": 3147.9,
+              "projected_health_index": 52.7,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 5,
+              "projected_hours": 3934.9,
+              "projected_health_index": 43.2,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 6,
+              "projected_hours": 4721.9,
+              "projected_health_index": 33.1,
+              "zone": "Zone C"
+            },
+            {
+              "step_index": 7,
+              "projected_hours": 5508.9,
+              "projected_health_index": 22.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 8,
+              "projected_hours": 6295.9,
+              "projected_health_index": 11.5,
+              "zone": "Zone D"
+            },
+            {
+              "step_index": 9,
+              "projected_hours": 7082.9,
+              "projected_health_index": 0.0,
+              "zone": "Zone D"
+            }
+          ]
+        },
+        "features": {
+          "rms": 0.0724,
+          "kurtosis": -0.162,
+          "crestFactor": 3.244,
+          "highFreqRatio": 0.467,
+          "variance": 0.00423,
+          "spectralCentroidHz": 1083.0
+        },
+        "shapValues": {
+          "Skewness": 23.55,
+          "SpectralCentroid": 14.74,
+          "ShapeFactor": 13.38,
+          "Variance": 13.32,
+          "PeakToPeak": 12.23,
+          "ImpulseFactor": 6.67,
+          "HighFreqEnergyRatio": 5.42,
+          "CrestFactor": 5.23,
+          "Kurtosis": 4.02,
+          "RMS": 1.44
+        }
+      }
+    },
+    "pdfReport": "/generated/reports/report_60d95836df91461494c70ca7d231aeb1.pdf"
+  },
+  {
     "analysis_id": "7285fea9f7244a82873ce396df623929",
     "dataset_id": "d97f8bfbc8794b1ea246eb6fe328cda8",
     "filename": "100.mat",

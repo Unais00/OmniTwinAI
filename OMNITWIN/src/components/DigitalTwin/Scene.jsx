@@ -18,9 +18,18 @@ function getStoredSettings() {
 export default function Scene({
   driveStatus = "Healthy",
   fanStatus = "Healthy",
+  driveFaultType = "",
+  fanFaultType = "",
+  explodedRatio = 0.0,
+  rpmSpeed,
 }) {
   const [settings, setSettings] = useState(getStoredSettings);
   const [isLightMode, setIsLightMode] = useState(() => localStorage.getItem("omnitwin_theme") === "light");
+
+  const effectiveRotationSpeed =
+    typeof rpmSpeed === "number" && !isNaN(rpmSpeed) && rpmSpeed > 0
+      ? rpmSpeed
+      : settings.rotationSpeed;
 
   useEffect(() => {
     const handleUpdate = () => {
@@ -76,7 +85,7 @@ export default function Scene({
           count={120}
           scale={[220, 100, 220]}
           size={5}
-          speed={0.5 * settings.rotationSpeed}
+          speed={0.5 * effectiveRotationSpeed}
           color={particleColor}
           opacity={0.65}
         />
@@ -88,11 +97,13 @@ export default function Scene({
         position={[-50, 0, 0]}
         name="Drive End Bearing"
         status={driveStatus}
-        speed={settings.rotationSpeed}
+        faultType={driveFaultType}
+        speed={effectiveRotationSpeed}
         colorScheme={settings.colorScheme}
         vibrationIntensity={settings.vibrationIntensity}
         wireframe={settings.wireframe}
         isLightMode={isLightMode}
+        explodedRatio={explodedRatio}
         labelY={-24}
         statusY={-31}
       />
@@ -103,11 +114,13 @@ export default function Scene({
         position={[50, 0, 0]}
         name="Fan End Bearing"
         status={fanStatus}
-        speed={settings.rotationSpeed}
+        faultType={fanFaultType}
+        speed={effectiveRotationSpeed}
         colorScheme={settings.colorScheme}
         vibrationIntensity={settings.vibrationIntensity}
         wireframe={settings.wireframe}
         isLightMode={isLightMode}
+        explodedRatio={explodedRatio}
         labelY={-24}
         statusY={-31}
       />
